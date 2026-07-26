@@ -161,8 +161,10 @@ if (signupBtn) {
 
             alert("Account created successfully!");
 
-            window.location.href = "dashboard.html";
+            await new Promise(resolve => setTimeout(resolve, 500));
 
+            window.location.href = "dashboard.html";
+            
         } catch (error) {
 
             alert(error.message);

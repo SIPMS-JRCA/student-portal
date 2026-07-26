@@ -24,6 +24,8 @@ const app = initializeApp(firebaseConfig);
 // Initialize Authentication
 export const auth = getAuth(app);
 
+auth.useDeviceLanguage();
+
 // Keep user logged in after closing browser
 setPersistence(auth, browserLocalPersistence)
     .catch((error) => {

@@ -116,9 +116,9 @@ onAuthStateChanged(auth, async (user)=>{
 
         }
 
-        if(usernameDisplay){
+        if(welcomeMessage){
 
-            usernameDisplay.textContent=
+            welcomeMessage.textContent =
             "Welcome back to the Safety Information and Preparedness Management System.";
 
         }
@@ -129,7 +129,7 @@ onAuthStateChanged(auth, async (user)=>{
 
         if(usernameDisplay){
 
-            usernameDisplay.textContent=
+            welcomeMessage.textContent =
             "User data not found.";
 
         }
