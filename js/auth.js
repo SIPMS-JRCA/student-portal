@@ -164,7 +164,7 @@ if (signupBtn) {
             await new Promise(resolve => setTimeout(resolve, 500));
 
             window.location.href = "dashboard.html";
-            
+
         } catch (error) {
 
             alert(error.message);
@@ -229,11 +229,11 @@ if (loginBtn) {
 
             }
 
-        } catch (error) {
+        catch (error) {
 
-            console.error(error);
+            console.error("LOGIN ERROR:", error.code, error.message);
 
-            alert("Incorrect email or password.");
+            alert(error.code);
 
         }
 
