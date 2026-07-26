@@ -33,10 +33,10 @@ export const auth = getAuth(app);
 // Keep user logged in after closing browser
 setPersistence(auth, browserLocalPersistence)
     .then(() => {
-        console.log("Firebase persistence enabled");
+        console.log("Persistence enabled");
     })
-    .catch((error) => {
-        console.error("Persistence error:", error);
+    .catch((error)=>{
+        console.error(error);
     });
 
 

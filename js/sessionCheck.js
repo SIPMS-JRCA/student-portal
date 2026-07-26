@@ -12,7 +12,9 @@ import {
 
 onAuthStateChanged(auth, async (user)=>{
 
-    if(user){
+    if (user) {
+
+        console.log("Logged in user:", user.email);
 
         const userSnap = await getDoc(
             doc(db,"users",user.uid)
