@@ -46,9 +46,13 @@ onAuthStateChanged(auth, (user) => {
 
     }
 
-    adminName.textContent = user.email;
+    if (adminName) {
+        adminName.textContent = user.email;
+    }
 
-    loadAnnouncements();
+    if (recentAnnouncements) {
+        loadAnnouncements();
+    }
 
 });
 
@@ -56,90 +60,89 @@ onAuthStateChanged(auth, (user) => {
 // Logout
 // ======================
 
-logoutBtn.addEventListener("click", async () => {
+if (logoutBtn) {
 
-    await signOut(auth);
+    logoutBtn.addEventListener("click", async () => {
 
-    window.location.href = "index.html";
+        await signOut(auth);
 
-});
+        window.location.href = "index.html";
+
+    });
+
+}
 
 // ======================
 // Post / Update
 // ======================
 
-postBtn.addEventListener("click", async () => {
+if (postBtn) {
 
-    const title = titleInput.value.trim();
-    const message = messageInput.value.trim();
-    const priority = priorityInput.value;
+    postBtn.addEventListener("click", async () => {
 
-    if (!title || !message) {
+        const title = titleInput.value.trim();
+        const message = messageInput.value.trim();
+        const priority = priorityInput.value;
 
-        alert("Please complete all fields.");
+        if (!title || !message) {
+            alert("Please complete all fields.");
+            return;
+        }
 
-        return;
+        try {
 
-    }
+            if (editingAnnouncementId) {
 
-    try {
+                await updateAnnouncement(editingAnnouncementId, {
+                    title,
+                    message,
+                    priority
+                });
 
-        if (editingAnnouncementId) {
+                alert("✅ Announcement updated!");
 
-            await updateAnnouncement(editingAnnouncementId, {
+                editingAnnouncementId = null;
 
-                title,
-                message,
-                priority
+                postBtn.innerHTML = "📢 Post Announcement";
 
-            });
+            } else {
 
-            alert("✅ Announcement updated!");
+                await addAnnouncement({
+                    title,
+                    message,
+                    priority,
+                    postedBy: auth.currentUser.email
+                });
 
-            editingAnnouncementId = null;
+                alert("✅ Announcement posted!");
 
-            postBtn.innerHTML = "📢 Post Announcement";
+            }
+
+            titleInput.value = "";
+            messageInput.value = "";
+            priorityInput.value = "General";
+
+            loadAnnouncements();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert(error.message);
 
         }
 
-        else {
+    });
 
-            await addAnnouncement({
-
-                title,
-                message,
-                priority,
-                postedBy: auth.currentUser.email
-
-            });
-
-            alert("✅ Announcement posted!");
-
-        }
-
-        titleInput.value = "";
-        messageInput.value = "";
-        priorityInput.value = "General";
-
-        loadAnnouncements();
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        alert(error.message);
-
-    }
-
-});
+}
 
 // ======================
 // Load Announcements
 // ======================
 
 async function loadAnnouncements() {
+
+    if (!recentAnnouncements) return;
 
     const announcements = await getAnnouncements();
 

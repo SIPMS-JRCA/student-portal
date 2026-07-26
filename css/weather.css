@@ -125,15 +125,11 @@
 }
 
 .weather-message{
-
     color:#475569;
-
     line-height:1.8;
-
-    margin:18px 0;
-
+    margin:12px 0;
     white-space:pre-wrap;
-
+    display:block;
 }
 
 .weather-footer{

@@ -1,6 +1,11 @@
 import { db } from "../firebase.js";
 
 import {
+    createNotification,
+    deleteNotification
+} from "./notificationService.js";
+
+import {
 
     collection,
     addDoc,
@@ -28,7 +33,7 @@ collection(db,"weatherAdvisories");
 
 export async function createWeather(weather){
 
-    await addDoc(
+    const docRef = await addDoc(
 
         weatherRef,
 
@@ -36,11 +41,27 @@ export async function createWeather(weather){
 
             ...weather,
 
-            createdAt:serverTimestamp()
+            createdAt: serverTimestamp()
 
         }
 
     );
+
+    await createNotification({
+
+        type: "weather",
+
+        sourceId: docRef.id,
+
+        title: weather.title,
+
+        message: weather.message,
+
+        priority: weather.level
+
+    });
+
+    return docRef.id;
 
 }
 
@@ -95,6 +116,14 @@ export async function deleteWeather(id){
     await deleteDoc(
 
         doc(db,"weatherAdvisories",id)
+
+    );
+
+    await deleteNotification(
+
+        id,
+
+        "weather"
 
     );
 

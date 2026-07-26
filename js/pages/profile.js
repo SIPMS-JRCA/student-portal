@@ -16,7 +16,10 @@ import {
 const profileImage = document.getElementById("profileImage");
 const profileUpload = document.getElementById("profileUpload");
 
-const usernameInput = document.getElementById("username");
+const firstNameInput = document.getElementById("firstName");
+const secondNameInput = document.getElementById("secondName");
+const middleNameInput = document.getElementById("middleName");
+const lastNameInput = document.getElementById("lastName");
 const emailInput = document.getElementById("email");
 const roleInput = document.getElementById("role");
 const bioInput = document.getElementById("bio");
@@ -59,13 +62,28 @@ onAuthStateChanged(auth, async (user) => {
 
     const data = snapshot.data();
 
-    usernameInput.value = data.username || "";
+    firstNameInput.value = data.firstName || "";
+    secondNameInput.value = data.secondName || "";
+    middleNameInput.value = data.middleName || "";
+    lastNameInput.value = data.lastName || "";
+
     emailInput.value = data.email || "";
     roleInput.value = data.role || "";
     bioInput.value = data.bio || "";
 
+    const fullName = [
+        data.firstName,
+        data.secondName,
+        data.middleName
+            ? data.middleName.charAt(0).toUpperCase() + "."
+            : "",
+        data.lastName
+    ]
+    .filter(Boolean)
+    .join(" ");
+
     document.getElementById("overviewUsername").textContent =
-    data.username || "-";
+    fullName;
 
     document.getElementById("overviewEmail").textContent =
     data.email || "-";
@@ -86,7 +104,10 @@ saveBtn.addEventListener("click", async () => {
 
     await updateDoc(userDocRef, {
 
-        username: usernameInput.value.trim(),
+        firstName: firstNameInput.value.trim(),
+        secondName: secondNameInput.value.trim(),
+        middleName: middleNameInput.value.trim(),
+        lastName: lastNameInput.value.trim(),
         bio: bioInput.value.trim()
 
     });

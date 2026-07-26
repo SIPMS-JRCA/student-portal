@@ -1,5 +1,7 @@
 import { db } from "../firebase.js";
 
+import { createNotification } from "./notificationService.js";
+
 import {
 
     collection,
@@ -15,6 +17,9 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
+import { deleteNotification }
+from "./notificationService.js";
+
 // ======================================
 // Collection
 // ======================================
@@ -28,7 +33,7 @@ collection(db,"drillSchedules");
 
 export async function createDrill(drill){
 
-    await addDoc(
+    const drillDoc = await addDoc(
 
         drillsRef,
 
@@ -36,11 +41,29 @@ export async function createDrill(drill){
 
             ...drill,
 
-            createdAt:serverTimestamp()
+            createdAt: serverTimestamp()
 
         }
 
     );
+
+    await createNotification({
+
+        sourceId: drillDoc.id,
+
+        type: "drill",
+
+        title: drill.title,
+
+        message:
+            `${drill.type}
+Location: ${drill.location}
+Date: ${drill.date}
+Time: ${drill.time}`,
+
+        priority: "Drill"
+
+    });
 
 }
 
@@ -92,10 +115,12 @@ export async function updateDrill(id,data){
 
 export async function deleteDrill(id){
 
+    // Delete the drill
     await deleteDoc(
-
-        doc(db,"drillSchedules",id)
-
+        doc(db, "drillSchedules", id)
     );
+
+    // Delete its notification
+    await deleteNotification(id, "drill");
 
 }

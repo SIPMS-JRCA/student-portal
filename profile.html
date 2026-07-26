@@ -151,7 +151,7 @@
                         </div>
 
                         <div class="info-content">
-                            <small>Username</small>
+                            <small>Full Name</small>
                             <strong id="overviewUsername">Loading...</strong>
                         </div>
 
@@ -210,13 +210,26 @@
 
                             <label>
                                 <i class="fa-solid fa-user"></i>
-                                Username
+                                First Name
                             </label>
 
                             <input
                                 type="text"
-                                id="username"
-                                placeholder="Enter your username">
+                                id="firstName">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                <i class="fa-solid fa-user"></i>
+                                Second Name
+                                <small>(If any)</small>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="secondName">
 
                         </div>
 
@@ -231,6 +244,36 @@
                                 type="email"
                                 id="email"
                                 readonly>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label>
+                                <i class="fa-solid fa-user"></i>
+                                Middle Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="middleName">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                <i class="fa-solid fa-user"></i>
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lastName">
 
                         </div>
 
@@ -373,6 +416,8 @@ from "./js/components/studentSidebar.js";
 loadStudentSidebar("profile");
 
 </script>
+
+<script type="module" src="js/components/notifications.js"></script>
 
 </body>
 

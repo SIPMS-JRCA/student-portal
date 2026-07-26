@@ -1,80 +1,55 @@
-// ======================================
-// ELEMENTS
-// ======================================
+import { getEmergencyAlerts } from "../services/emergencyService.js";
 
 const banner = document.getElementById("emergencyBanner");
-
 const title = document.getElementById("emergencyTitle");
-
 const message = document.getElementById("emergencyMessage");
-
 const badge = document.getElementById("emergencyBadge");
 
-// ======================================
-// CHANGE THIS VALUE TO TEST
-// normal
-// warning
-// danger
-// ======================================
+async function loadEmergencyStatus() {
 
-const emergencyStatus = "safe";
+    const alerts = await getEmergencyAlerts();
 
-// ======================================
-// UPDATE PAGE
-// ======================================
+    if (alerts.length === 0) {
 
-if (
-    banner &&
-    title &&
-    message &&
-    badge
-) {
+        banner.className = "emergency-status safe";
 
-    switch (emergencyStatus) {
+        title.textContent = "🟢 No Active Emergency";
 
-        case "danger":
+        message.textContent =
+            "The campus is operating normally. No emergency alerts have been issued.";
 
-            banner.className = "emergency-banner danger";
+        badge.textContent = "SAFE";
 
-            title.textContent =
-                "🔴 FIRE EMERGENCY";
-
-            message.textContent =
-                "Evacuate immediately using the nearest safe exit and proceed to the designated assembly area.";
-
-            badge.textContent =
-                "ALERT";
-
-            break;
-
-        case "warning":
-
-            banner.className = "emergency-banner warning";
-
-            title.textContent =
-                "🟠 EARTHQUAKE DRILL";
-
-            message.textContent =
-                "An earthquake drill is currently in progress. Follow your teacher's instructions calmly.";
-
-            badge.textContent =
-                "DRILL";
-
-            break;
-
-        default:
-
-            banner.className = "emergency-banner normal";
-
-            title.textContent =
-                "🟢 NORMAL OPERATIONS";
-
-            message.textContent =
-                "There are currently no emergencies on campus. Classes and activities continue as scheduled.";
-
-            badge.textContent =
-                "SAFE";
+        return;
 
     }
 
+    const latest = alerts[0];
+
+    if (latest.level === "Emergency") {
+
+        banner.className = "emergency-status danger";
+
+    }
+
+    else if (latest.level === "Warning") {
+
+        banner.className = "emergency-status warning";
+
+    }
+
+    else {
+
+        banner.className = "emergency-status advisory";
+
+    }
+
+    title.textContent = latest.title;
+
+    message.textContent = latest.message;
+
+    badge.textContent = latest.level.toUpperCase();
+
 }
+
+loadEmergencyStatus();

@@ -54,13 +54,15 @@ async function loadWeather(){
 
 postBtn.addEventListener("click",async()=>{
 
-    const title=
+    const title =
     titleInput.value.trim();
 
-    const message=
-    messageInput.value.trim();
+    const message =
+    messageInput.value
+        .replace(/\n{2,}/g, "\n")
+        .trim();
 
-    const level=
+    const level =
     levelInput.value;
 
     if(title==="" || message===""){
@@ -288,11 +290,13 @@ function renderWeather(){
 
             await updateWeather(id,{
 
-                title:title.trim(),
+                title: title.trim(),
 
-                message:message.trim(),
+                message: message
+                    .replace(/\n{2,}/g, "\n")
+                    .trim(),
 
-                level:level.trim()
+                level: level.trim()
 
             });
 

@@ -1,3 +1,5 @@
+import { getEmergencyAlerts } from "../services/emergencyService.js";
+
 import { auth, db } from "../firebase.js";
 
 import {
@@ -21,7 +23,7 @@ import {
 
 const greeting = document.getElementById("greeting");
 const currentDate = document.getElementById("currentDate");
-const usernameDisplay = document.getElementById("usernameDisplay");
+const welcomeMessage = document.getElementById("usernameDisplay");
 
 const announcementBox = document.getElementById("announcement");
 
@@ -86,10 +88,17 @@ onAuthStateChanged(auth, async (user)=>{
 
         }
 
-        if(greeting){
+        if (greeting) {
 
-            greeting.textContent=
-            `${greet}, ${data.username}!`;
+            const fullName = [
+                data.firstName,
+                data.secondName,
+                data.lastName
+            ]
+            .filter(name => name && name.trim() !== "")
+            .join(" ");
+
+            greeting.textContent = `${greet}, ${fullName}!`;
 
         }
 
@@ -135,22 +144,16 @@ onAuthStateChanged(auth, async (user)=>{
 
 async function loadDashboardStats(){
 
-    const total=
+    // Announcements
+    const announcementTotal =
     await getCountFromServer(
         collection(db,"announcements")
     );
 
     if(announcementCounter){
 
-        announcementCounter.textContent=
-        total.data().count;
-
-    }
-
-    if(notificationCounter){
-
-        notificationCounter.textContent=
-        total.data().count;
+        announcementCounter.textContent =
+        announcementTotal.data().count;
 
     }
 
@@ -306,72 +309,108 @@ onSnapshot(recentQuery,(snapshot)=>{
 });
 
 // ======================================
-// EMERGENCY STATUS
+// LIVE EMERGENCY STATUS
 // ======================================
 
-const emergencyStatus="normal";
+async function loadEmergencyStatus() {
 
-// normal
-// warning
-// danger
+    const alerts = await getEmergencyAlerts();
 
-if(
-    banner &&
-    title &&
-    alertMessage &&
-    instruction &&
-    badge
-){
+    if (
+        !banner ||
+        !title ||
+        !alertMessage ||
+        !instruction ||
+        !badge
+    ) return;
 
-    if(emergencyStatus==="warning"){
+    if (alerts.length === 0) {
 
-        banner.className="status-card warning";
+        banner.className = "status-card normal";
 
-        title.textContent=
-        "🟠 Earthquake Drill";
-
-        alertMessage.innerHTML=
-        "<strong>Earthquake Drill in Progress</strong>";
-
-        instruction.textContent=
-        "Proceed calmly to your designated evacuation area.";
-
-        badge.textContent="DRILL";
-
-    }
-
-    else if(emergencyStatus==="danger"){
-
-        banner.className="status-card danger";
-
-        title.textContent=
-        "🔴 Fire Emergency";
-
-        alertMessage.innerHTML=
-        "<strong>Fire Emergency</strong>";
-
-        instruction.textContent=
-        "Evacuate immediately using the nearest safe exit.";
-
-        badge.textContent="ALERT";
-
-    }
-
-    else{
-
-        banner.className="status-card normal";
-
-        title.textContent=
+        title.textContent =
         "🟢 Campus Safety Status";
 
-        alertMessage.innerHTML=
+        alertMessage.innerHTML =
         "<strong>Normal Operations</strong>";
 
-        instruction.textContent=
+        instruction.textContent =
         "No active emergency alerts.";
 
-        badge.textContent="SAFE";
+        badge.textContent = "SAFE";
+
+        return;
+
+    }
+
+    const latest = alerts[0];
+
+    if (latest.level === "Emergency") {
+
+        banner.className = "status-card danger";
+
+        title.textContent = "🔴 Emergency Alert";
+
+        alertMessage.innerHTML =
+        `<strong>${latest.title}</strong>`;
+
+        instruction.textContent =
+        latest.message;
+
+        badge.textContent = "EMERGENCY";
+
+    }
+
+    else if (latest.level === "Warning") {
+
+        banner.className = "status-card warning";
+
+        title.textContent = "🟠 Warning";
+
+        alertMessage.innerHTML =
+        `<strong>${latest.title}</strong>`;
+
+        instruction.textContent =
+        latest.message;
+
+        badge.textContent = "WARNING";
+
+    }
+
+    else {
+
+        banner.className = "status-card advisory";
+
+        title.textContent = "🔵 Advisory";
+
+        alertMessage.innerHTML =
+        `<strong>${latest.title}</strong>`;
+
+        instruction.textContent =
+        latest.message;
+
+        badge.textContent = "ADVISORY";
 
     }
 
 }
+
+// ======================================
+// LIVE NOTIFICATION COUNT
+// ======================================
+
+onSnapshot(
+    collection(db, "notifications"),
+    (snapshot) => {
+
+        if (notificationCounter) {
+
+            notificationCounter.textContent =
+            snapshot.size;
+
+        }
+
+    }
+);
+
+loadEmergencyStatus();

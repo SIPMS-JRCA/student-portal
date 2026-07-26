@@ -28,7 +28,7 @@ collection(db,"emergencyAlerts");
 
 export async function createEmergencyAlert(alert){
 
-    await addDoc(
+    const docRef = await addDoc(
 
         alertsRef,
 
@@ -36,11 +36,15 @@ export async function createEmergencyAlert(alert){
 
             ...alert,
 
-            createdAt:serverTimestamp()
+            status: "active",
+
+            createdAt: serverTimestamp()
 
         }
 
     );
+
+    return docRef.id;
 
 }
 

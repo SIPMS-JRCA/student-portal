@@ -97,21 +97,25 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
         <!-- Current Status -->
 
-        <section class="emergency-status safe">
+        <section
+        id="emergencyBanner"
+        class="emergency-status safe">
 
             <div>
 
-                <h2 id="statusTitle">
+                <h2 id="emergencyTitle">
                     🟢 No Active Emergency
                 </h2>
 
-                <p id="statusMessage">
+                <p id="emergencyMessage">
                     The campus is operating normally. No emergency alerts have been issued.
                 </p>
 
             </div>
 
-            <span id="statusBadge" class="status-badge">
+            <span
+            id="emergencyBadge"
+            class="status-badge">
                 SAFE
             </span>
 
@@ -246,8 +250,9 @@ loadStudentSidebar("emergency");
 
 </script>
 
-<script type="module" src="js/components/notifications.js"></script>
 <script type="module" src="js/pages/emergency.js"></script>
+
+<script type="module" src="js/components/notifications.js"></script>
 
 </body>
 

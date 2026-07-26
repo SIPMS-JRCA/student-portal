@@ -1,6 +1,11 @@
 import { db } from "../firebase.js";
 
 import {
+    createNotification,
+    deleteNotification
+} from "./notificationService.js";
+
+import {
     collection,
     query,
     orderBy,
@@ -44,7 +49,7 @@ export async function getAnnouncements() {
 
 export async function addAnnouncement(data) {
 
-    await addDoc(
+    const docRef = await addDoc(
 
         collection(db, "announcements"),
 
@@ -57,6 +62,22 @@ export async function addAnnouncement(data) {
         }
 
     );
+
+    await createNotification({
+
+        type: "announcement",
+
+        sourceId: docRef.id,
+
+        title: data.title,
+
+        message: data.message,
+
+        priority: data.priority
+
+    });
+
+    return docRef.id;
 
 }
 
@@ -85,6 +106,14 @@ export async function deleteAnnouncement(id) {
     await deleteDoc(
 
         doc(db, "announcements", id)
+
+    );
+
+    await deleteNotification(
+
+        id,
+
+        "announcement"
 
     );
 

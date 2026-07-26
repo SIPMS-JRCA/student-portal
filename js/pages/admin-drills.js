@@ -348,26 +348,22 @@ function renderDrills(){
     // Delete Drill
     // ======================================
 
-    document.querySelectorAll(".delete-drill")
-    .forEach(button=>{
+    document.querySelectorAll(".delete-drill").forEach(button => {
 
-        button.addEventListener("click",async()=>{
+        button.addEventListener("click", async () => {
 
-            const confirmed=confirm(
+            const confirmed = confirm("Delete this drill schedule?");
+            if (!confirmed) return;
 
-                "Delete this drill schedule?"
+            console.log("Deleting:", button.dataset.id);
 
-            );
+            await deleteDrill(button.dataset.id);
 
-            if(!confirmed) return;
-
-            await deleteDrill(
-
-                button.dataset.id
-
-            );
+            console.log("Reloading drills...");
 
             await loadDrills();
+
+            console.log("Current drills:", drills);
 
         });
 

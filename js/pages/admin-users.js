@@ -159,23 +159,25 @@ function renderUsers(list){
 
     table.innerHTML="";
 
-    list.forEach(user=>{
+    list.forEach((user, index) => {
+
+        const fullName = [
+            user.firstName,
+            user.secondName,
+            user.lastName
+        ]
+        .filter(name => name && name.trim() !== "")
+        .join(" ");
 
         table.innerHTML += `
 
         <tr>
 
-            <td>
+            <td>${index + 1}</td>
 
-                ${user.username || "-"}
+            <td>${fullName}</td>
 
-            </td>
-
-            <td>
-
-                ${user.email || "-"}
-
-            </td>
+            <td>${user.email || "-"}</td>
 
             <td>
 
@@ -187,33 +189,47 @@ function renderUsers(list){
 
             </td>
 
-            <td>
+            <td class="menu-cell">
 
-                <span class="status-active">
+                <button
+                    class="menu-btn"
+                    data-id="${user.id}">
 
-                    Active
+                    <i class="fa-solid fa-ellipsis-vertical"></i>
 
-                </span>
+                </button>
 
-            </td>
-
-            <td>
-
-                <div class="action-buttons">
+                <div
+                    class="user-menu"
+                    id="menu-${user.id}">
 
                     <button
-                        class="action-btn edit-btn"
+                        class="view-btn"
                         data-id="${user.id}">
 
-                        <i class="fa-solid fa-pen"></i>
+                        <i class="fa-solid fa-eye"></i>
+
+                        View
 
                     </button>
 
                     <button
-                        class="action-btn delete-btn"
+                        class="edit-btn"
+                        data-id="${user.id}">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit
+
+                    </button>
+
+                    <button
+                        class="delete-btn"
                         data-id="${user.id}">
 
                         <i class="fa-solid fa-trash"></i>
+
+                        Delete
 
                     </button>
 
@@ -269,10 +285,45 @@ searchInput.addEventListener("input",()=>{
 
 function attachEvents(){
 
+// =========================
+// Three-dot Menu
+// =========================
+
+document.querySelectorAll(".menu-btn")
+.forEach(button=>{
+
+    button.onclick=(e)=>{
+
+        e.stopPropagation();
+
+        // Close all other menus
+        document.querySelectorAll(".user-menu")
+        .forEach(menu=>{
+
+            if(menu.id !== `menu-${button.dataset.id}`){
+
+                menu.classList.remove("show");
+
+            }
+
+        });
+
+        // Toggle this menu
+        document
+        .getElementById(`menu-${button.dataset.id}`)
+        .classList.toggle("show");
+
+    };
+
+});
+
     document.querySelectorAll(".edit-btn")
     .forEach(button=>{
 
         button.onclick=()=>{
+
+            document.querySelectorAll(".user-menu")
+            .forEach(menu=>menu.classList.remove("show"));
 
             const id=button.dataset.id;
 
@@ -297,6 +348,9 @@ function attachEvents(){
     .forEach(button=>{
 
         button.onclick=async()=>{
+
+            document.querySelectorAll(".user-menu")
+            .forEach(menu=>menu.classList.remove("show"));
 
             const id=button.dataset.id;
 
@@ -358,10 +412,19 @@ closeEditModal.onclick=()=>{
 
 window.onclick=(e)=>{
 
+    // Close edit modal
     if(e.target===editModal){
 
         editModal.classList.add("hidden");
 
     }
+
+    // Close all dropdown menus
+    document.querySelectorAll(".user-menu")
+    .forEach(menu=>{
+
+        menu.classList.remove("show");
+
+    });
 
 };

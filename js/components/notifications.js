@@ -7,148 +7,220 @@ import {
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
+// ======================================
 // Elements
+// ======================================
+
 const bell = document.getElementById("notificationBell");
+const badge = document.getElementById("notificationCount");
 const panel = document.getElementById("notificationPanel");
 const list = document.getElementById("notificationList");
-const badge = document.getElementById("notificationCount");
 
 let firstLoad = true;
 
-// Toggle notification panel
-if (bell) {
-    bell.addEventListener("click", () => {
+// ======================================
+// Toggle Panel
+// ======================================
+
+if (bell && panel) {
+
+    bell.addEventListener("click", (e) => {
+
+        e.stopPropagation();
+
         panel.classList.toggle("show");
+
     });
+
 }
 
-// Request browser notification permission
-if ("Notification" in window) {
-    Notification.requestPermission();
-}
+// ======================================
+// Close when clicking outside
+// ======================================
 
-// Listen for announcements
-const announcementQuery = query(
-    collection(db, "announcements"),
-    orderBy("createdAt", "desc")
-);
+document.addEventListener("click", (e) => {
 
-onSnapshot(
-    announcementQuery,
+    if (!panel) return;
 
-    (snapshot) => {
+    if (
 
-        console.log("Notifications updated:", snapshot.size);
+        !panel.contains(e.target) &&
 
-        // Update badge
-        badge.textContent = snapshot.size;
+        !bell.contains(e.target)
 
-        // Clear notification list
-        list.innerHTML = "";
+    ) {
 
-        // No announcements yet
-        if (snapshot.empty) {
-
-            list.innerHTML = "<p>No notifications yet.</p>";
-
-            badge.textContent = "0";
-
-            return;
-
-        }
-
-        snapshot.forEach((doc) => {
-
-            const announcement = doc.data();
-
-            let date = "Unknown";
-
-            if (announcement.createdAt) {
-                date = announcement.createdAt
-                    .toDate()
-                    .toLocaleString();
-            }
-
-            let color = "#1f4e79";
-
-            switch (announcement.priority) {
-
-                case "Emergency":
-                    color = "red";
-                    break;
-
-                case "Important":
-                    color = "orange";
-                    break;
-
-                case "Normal":
-                    color = "green";
-                    break;
-
-            }
-
-            list.innerHTML += `
-
-                <div class="notification-item">
-
-                    <h4 style="color:${color}">
-
-                        ${announcement.title}
-
-                    </h4>
-
-                    <p>
-
-                        ${announcement.message}
-
-                    </p>
-
-                    <small>
-
-                        ${announcement.priority} • ${date}
-
-                    </small>
-
-                </div>
-
-            `;
-
-        });
-
-        // Don't show popup when page first loads
-        if (firstLoad) {
-
-            firstLoad = false;
-
-            return;
-
-        }
-
-        // Show popup for newest announcement
-        const latest = snapshot.docs[0].data();
-
-        showToast(latest);
-
-    },
-
-    (error) => {
-
-        console.error("Notification Error:", error);
+        panel.classList.remove("show");
 
     }
 
+});
+
+if (panel) {
+
+    panel.addEventListener("click", (e) => {
+
+        e.stopPropagation();
+
+    });
+
+}
+
+// ======================================
+// Browser Permission
+// ======================================
+
+if ("Notification" in window) {
+
+    Notification.requestPermission();
+
+}
+
+// ======================================
+// Listen to Notifications Collection
+// ======================================
+
+const q = query(
+
+    collection(db, "notifications"),
+
+    orderBy("createdAt", "desc")
+
 );
 
-// Toast notification
-function showToast(notification) {
+onSnapshot(q, snapshot => {
+
+    // -----------------------------
+    // Badge
+    // -----------------------------
+
+    if (badge) {
+
+        badge.textContent = snapshot.size;
+
+    }
+
+    // -----------------------------
+    // Some pages have no panel.
+    // Exit safely.
+    // -----------------------------
+
+    if (!list) {
+
+        firstLoad = false;
+
+        return;
+
+    }
+
+    list.innerHTML = "";
+
+    if (snapshot.empty) {
+
+        list.innerHTML = `
+
+            <p>No notifications yet.</p>
+
+        `;
+
+        return;
+
+    }
+
+    snapshot.forEach(doc => {
+
+        const data = doc.data();
+
+        let icon = "fa-bell";
+        let color = "#2563EB";
+
+        switch(data.type){
+
+            case "announcement":
+                icon = "fa-bullhorn";
+                color = "#2563EB";
+                break;
+
+            case "weather":
+                icon = "fa-cloud-sun-rain";
+                color = "#0EA5E9";
+                break;
+
+            case "drill":
+                icon = "fa-calendar-days";
+                color = "#10B981";
+                break;
+
+            case "emergency":
+                icon = "fa-triangle-exclamation";
+                color = "#DC2626";
+                break;
+
+        }
+
+        const date = data.createdAt
+            ? data.createdAt.toDate().toLocaleString()
+            : "";
+
+        list.innerHTML += `
+
+            <div class="notification-item">
+
+                <h4 style="color:${color}">
+
+                    <i class="fa-solid ${icon}"></i>
+
+                    ${data.title}
+
+                </h4>
+
+                <p>
+
+                    ${data.message}
+
+                </p>
+
+                <small>
+
+                    ${date}
+
+                </small>
+
+            </div>
+
+        `;
+
+    });
+
+    // -----------------------------
+    // Don't popup on first load
+    // -----------------------------
+
+    if(firstLoad){
+
+        firstLoad = false;
+
+        return;
+
+    }
+
+    const latest = snapshot.docs[0].data();
+
+    showToast(latest);
+
+});
+
+// ======================================
+// Toast
+// ======================================
+
+function showToast(notification){
 
     const toast = document.createElement("div");
 
     toast.className = "toast";
 
     toast.innerHTML = `
-
-        <h3>🔔 New Announcement</h3>
 
         <strong>${notification.title}</strong>
 
@@ -158,40 +230,32 @@ function showToast(notification) {
 
     document.body.appendChild(toast);
 
-    // Notification sound
-    const audio = new Audio("./sounds/notification.wav");
+    if(
 
-    audio.currentTime = 0;
-
-    audio.play().catch(error => {
-        console.error("Audio Error:", error);
-    });
-
-    // Vibrate (supported devices)
-    if ("vibrate" in navigator) {
-
-        navigator.vibrate([200, 100, 200]);
-
-    }
-
-    // Browser notification
-    if (
         "Notification" in window &&
+
         Notification.permission === "granted"
-    ) {
 
-        new Notification(notification.title, {
+    ){
 
-            body: notification.message
+        new Notification(
 
-        });
+            notification.title,
+
+            {
+
+                body: notification.message
+
+            }
+
+        );
 
     }
 
-    setTimeout(() => {
+    setTimeout(()=>{
 
         toast.remove();
 
-    }, 5000);
+    },5000);
 
 }

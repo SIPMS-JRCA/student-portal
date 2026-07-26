@@ -115,11 +115,7 @@ function renderWeather(){
 
             <div class="weather-header">
 
-                <div class="weather-title">
-
-                    ${item.title}
-
-                </div>
+                <div class="weather-title">${item.title}</div>
 
                 <span class="weather-level ${badge}">
 
@@ -129,19 +125,11 @@ function renderWeather(){
 
             </div>
 
-            <div class="weather-message">
-
-                ${item.message}
-
-            </div>
+            <div class="weather-message">${item.message}</div>
 
             <div class="weather-footer">
 
-                <div class="weather-date">
-
-                    ${date}
-
-                </div>
+                <div class="weather-date">${date}</div>
 
             </div>
 

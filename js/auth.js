@@ -8,10 +8,6 @@ import {
 import {
     doc,
     getDoc,
-    collection,
-    query,
-    where,
-    getDocs,
     setDoc
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
@@ -58,6 +54,20 @@ if (passwordInput) {
 
 }
 
+function capitalizeWords(text){
+
+    return text
+        .toLowerCase()
+        .split(" ")
+        .filter(word => word !== "")
+        .map(word =>
+            word.charAt(0).toUpperCase() +
+            word.slice(1)
+        )
+        .join(" ");
+
+}
+
 // =======================
 // SIGN UP
 // =======================
@@ -68,13 +78,37 @@ if (signupBtn) {
 
     signupBtn.addEventListener("click", async () => {
 
-        const username = document.getElementById("username").value.trim();
+        const firstName = document.getElementById("firstName").value.trim();
+        const secondName = document.getElementById("secondName").value.trim();
+        const middleName = document.getElementById("middleName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const formattedFirstName = capitalizeWords(firstName);
+        const formattedSecondName = capitalizeWords(secondName);
+        const formattedMiddleName = capitalizeWords(middleName);
+        const formattedLastName = capitalizeWords(lastName);
 
-        if (!username || !email || !password) {
-            alert("Please fill in all fields.");
+        if (
+            !firstName ||
+            !middleName ||
+            !lastName ||
+            !email ||
+            !password ||
+            !confirmPassword
+        ){
+            alert("Please fill in all required fields.");
             return;
+        }
+
+        if(password !== confirmPassword){
+
+            alert("Passwords do not match.");
+
+            return;
+
         }
 
         // Password requirements:
@@ -96,19 +130,6 @@ if (signupBtn) {
             return;
         }
 
-        // Check if username already exists
-        const q = query(
-            collection(db, "users"),
-            where("username", "==", username)
-        );
-
-        const existingUser = await getDocs(q);
-
-        if (!existingUser.empty) {
-            alert("Username already exists.");
-            return;
-        }
-
         try {
 
             const userCredential =
@@ -122,7 +143,13 @@ if (signupBtn) {
 
                 uid: userCredential.user.uid,
 
-                username: username,
+                firstName: formattedFirstName,
+
+                secondName: formattedSecondName,
+
+                middleName: formattedMiddleName,
+
+                lastName: formattedLastName,
 
                 email: email,
 

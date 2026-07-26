@@ -115,3 +115,51 @@ textarea{
     color:#DC2626;
     font-weight:600;
 }
+
+.name-row{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.name-row .form-group{
+
+    flex:1;
+
+}
+
+@media(max-width:768px){
+
+    .name-row{
+
+        flex-direction:column;
+
+        gap:0;
+
+    }
+
+}
+
+/* Two name fields */
+.name-row{
+    display:flex;
+    gap:16px;
+}
+
+.name-row .form-group{
+    flex:1;
+}
+
+.name-row label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.optional{
+    font-size:12px;
+    color:#777;
+    font-weight:400;
+}

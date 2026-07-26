@@ -12,14 +12,20 @@ import {
     query,
     where,
     orderBy,
-    limit
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+    limit,
+    doc,
+    getDoc
+}
+from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 protectAdminPage();
 
 // ======================================
 // Elements
 // ======================================
+
+const greeting =
+document.getElementById("greeting");
 
 const totalUsers =
 document.getElementById("totalUsers");
@@ -49,26 +55,58 @@ document.getElementById("currentDate");
 // Authentication
 // ======================================
 
-onAuthStateChanged(auth, async(user)=>{
+onAuthStateChanged(auth, async (user) => {
 
-    if(!user){
+    if (!user) {
 
-        location.href="login.html";
-
+        location.href = "login.html";
         return;
 
     }
 
-    currentDate.textContent=
+    currentDate.textContent =
     new Date().toLocaleDateString(
         undefined,
         {
-            weekday:"long",
-            year:"numeric",
-            month:"long",
-            day:"numeric"
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
         }
     );
+
+    // Load admin name
+    const userSnap = await getDoc(doc(db, "users", user.uid));
+
+    if (userSnap.exists() && greeting) {
+
+        const data = userSnap.data();
+
+        const hour = new Date().getHours();
+
+        let greet = "Good Evening";
+
+        if (hour < 12) {
+
+            greet = "Good Morning";
+
+        } else if (hour < 18) {
+
+            greet = "Good Afternoon";
+
+        }
+
+        const fullName = [
+            data.firstName,
+            data.secondName,
+            data.lastName
+        ]
+        .filter(name => name && name.trim() !== "")
+        .join(" ");
+
+        greeting.textContent = `${greet}, ${fullName}`;
+
+    }
 
     loadStatistics();
 

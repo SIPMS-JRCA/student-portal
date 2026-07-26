@@ -10,6 +10,12 @@ import {
 }
 from "../services/emergencyService.js";
 
+import {
+    createNotification,
+    deleteNotification
+}
+from "../services/notificationService.js";
+
 protectAdminPage();
 
 // ======================================
@@ -71,13 +77,27 @@ sendBtn.addEventListener("click",async()=>{
 
     }
 
-    await createEmergencyAlert({
+    const alertId = await createEmergencyAlert({
 
         title,
 
         message,
 
         level
+
+    });
+
+    await createNotification({
+
+        type: "emergency",
+
+        sourceId: alertId,
+
+        title,
+
+        message,
+
+        priority: level
 
     });
 
@@ -314,6 +334,14 @@ function renderAlerts(){
             await deleteEmergencyAlert(
 
                 button.dataset.id
+
+            );
+
+            await deleteNotification(
+
+                button.dataset.id,
+
+                "emergency"
 
             );
 
