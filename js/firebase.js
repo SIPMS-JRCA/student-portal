@@ -1,6 +1,10 @@
 // Import Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+import { 
+    getAuth, 
+    setPersistence, 
+    browserLocalPersistence 
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 // Firebase Configuration
@@ -17,6 +21,14 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
-// Export Authentication and Firestore
+// Initialize Authentication
 export const auth = getAuth(app);
+
+// Keep user logged in after closing browser
+setPersistence(auth, browserLocalPersistence)
+    .catch((error) => {
+        console.error("Persistence error:", error);
+    });
+
+// Initialize Firestore
 export const db = getFirestore(app);
