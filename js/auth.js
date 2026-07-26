@@ -161,7 +161,7 @@ if (signupBtn) {
 
             alert("Account created successfully!");
 
-            window.location.href = "login.html";
+            window.location.href = "dashboard.html";
 
         } catch (error) {
 
