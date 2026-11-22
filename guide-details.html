@@ -4,7 +4,6 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Building Guide | SIPMS</title>
@@ -23,48 +22,48 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 
 <header class="topbar-v2">
 
-    <div class="topbar-left">
+<div class="topbar-left">
 
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+<button id="menuBtn" class="icon-btn">
+<i class="fa-solid fa-bars"></i>
+</button>
 
-        <div class="brand">
+<div class="brand">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
+<img src="images/JRCA LOGO.jpg" class="brand-logo">
 
-            <div class="brand-text">
+<div class="brand-text">
 
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
+<h2 class="desktop-title">
+JESUS REIGNS CHRISTIAN ACADEMY
+</h2>
 
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
+<h2 class="mobile-title">
+JRCA
+</h2>
 
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
-                </span>
+<span class="desktop-subtitle">
+Safety Information and Preparedness Management System
+</span>
 
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
+<span class="mobile-subtitle">
+SIPMS
+</span>
 
-            </div>
+</div>
 
-        </div>
+</div>
 
-    </div>
+</div>
 
-    <div class="topbar-right">
+<div class="topbar-right">
 
-        <button id="notificationBell" class="icon-btn">
-            <i class="fa-solid fa-bell"></i>
-            <span id="notificationCount">0</span>
-        </button>
+<button id="notificationBell" class="icon-btn">
+<i class="fa-solid fa-bell"></i>
+<span id="notificationCount">0</span>
+</button>
 
-    </div>
+</div>
 
 </header>
 
@@ -88,121 +87,117 @@ No notifications.
 
 <section class="page-header">
 
-    <h1 id="guideTitle">
+<h1 id="guideTitle">
+🏢 Building Guide
+</h1>
 
-        🏢 Building Guide
-
-    </h1>
-
-    <p id="guideDescription">
-
-        View evacuation maps and emergency information.
-
-    </p>
+<p id="guideDescription">
+View evacuation maps and emergency information.
+</p>
 
 </section>
 
 <div class="card">
 
-    <h2>
+<h2>
 
-        <i class="fa-solid fa-layer-group"></i>
+<i class="fa-solid fa-layer-group"></i>
 
-        Select Floor
+Select Floor
 
-    </h2>
+</h2>
 
-    <br>
+<br>
 
-    <select id="floorSelect" class="floor-select">
+<select id="floorSelect" class="floor-select">
 
-        <option value="1">Ground Floor</option>
+<option value="1">Ground Floor</option>
+<option value="2">2nd Floor</option>
+<option value="3">3rd Floor</option>
+<option value="4">4th Floor</option>
+<option value="5">5th Floor</option>
+<option value="6">6th Floor</option>
+<option value="7">7th Floor</option>
 
-        <option value="2">2nd Floor</option>
-
-        <option value="3">3rd Floor</option>
-
-        <option value="4">4th Floor</option>
-
-        <option value="5">5th Floor</option>
-
-        <option value="6">6th Floor</option>
-
-        <option value="7">7th Floor</option>
-
-    </select>
+</select>
 
 </div>
+
+<div class="map-layout">
 
 <div class="card map-card">
 
-    <h2>
+<h2>
 
-        <i class="fa-solid fa-map-location-dot"></i>
+<i class="fa-solid fa-map-location-dot"></i>
 
-        Evacuation Map
+Evacuation Map
 
-    </h2>
+</h2>
 
-    <img
+<div class="map-viewer">
 
-    id="evacuationMap"
+<img
 
-    src="images/maps/placeholder.png"
+id="evacuationMap"
 
-    class="evacuation-map"
+class="evacuation-map"
 
-    alt="Evacuation Map">
+src="images/maps/placeholder.png"
 
-    <h3 id="mapLocation">
-
-        Main Building • Ground Floor
-
-    </h3>
-
-    <p id="mapStatus">
-
-        Evacuation map will appear here after upload.
-
-    </p>
+alt="Evacuation Map">
 
 </div>
 
-<div class="card">
+<h3 id="mapLocation">
 
-    <h2>
+Main Building • Ground Floor
 
-        🗺 Map Legend
+</h3>
 
-    </h2>
+<p id="mapStatus">
 
-    <div class="legend-grid">
+Loading evacuation map...
 
-        <div>🟩 Emergency Exit</div>
-
-        <div>🧯 Fire Extinguisher</div>
-
-        <div>🚑 First Aid Station</div>
-
-        <div>🚨 Fire Alarm</div>
-
-        <div>⬇ Staircase</div>
-
-        <div>📍 Assembly Area</div>
-
-    </div>
+</p>
 
 </div>
+
+<div class="card legend-card">
+
+<h2>
+
+🗺 Map Legend
+
+</h2>
+
+<div class="legend-grid">
+
+<div>🟩 Emergency Exit</div>
+
+<div>🧯 Fire Extinguisher</div>
+
+<div>🚑 First Aid Station</div>
+
+<div>🚨 Fire Alarm</div>
+
+<div>⬇ Staircase</div>
+
+<div>📍 Assembly Area</div>
+
+</div>
+
+</div>
+
+</div>
+
+
 
 <div class="tips-grid">
 
     <div class="card">
 
-        <h2>
-
-            Before
-
-        </h2>
+        <h2>Before</h2>
 
         <ul id="beforeList"></ul>
 
@@ -210,11 +205,7 @@ No notifications.
 
     <div class="card">
 
-        <h2>
-
-            During
-
-        </h2>
+        <h2>During</h2>
 
         <ul id="duringList"></ul>
 
@@ -222,11 +213,7 @@ No notifications.
 
     <div class="card">
 
-        <h2>
-
-            After
-
-        </h2>
+        <h2>After</h2>
 
         <ul id="afterList"></ul>
 

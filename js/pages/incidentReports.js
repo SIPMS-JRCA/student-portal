@@ -67,7 +67,11 @@ form.addEventListener("submit",async(e)=>{
 
         uid:currentUser.uid,
 
-        username:userData.username,
+        username: [
+            userData.firstName,
+            userData.middleName,
+            userData.lastName
+        ].filter(Boolean).join(" "),
 
         email:currentUser.email,
 

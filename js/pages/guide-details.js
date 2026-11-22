@@ -1,143 +1,158 @@
 // ======================================
-// Safety Guide Details V2
+// BUILDING GUIDE
 // ======================================
 
 // Get building from URL
 const params = new URLSearchParams(window.location.search);
 const building = params.get("building") || "main";
 
-// Page header
+// ======================================
+// PAGE HEADER
+// ======================================
+
 document.getElementById("guideTitle").textContent =
-    building === "main"
-        ? "Main Building Evacuation Guide"
-        : "Annex Building Evacuation Guide";
+building === "main"
+? "Main Building Evacuation Guide"
+: "Annex Building Evacuation Guide";
 
 document.getElementById("guideDescription").textContent =
-    "Select a floor to view its official evacuation map.";
+"Select a floor to view its official evacuation map.";
 
 // ======================================
-// Elements
+// ELEMENTS
 // ======================================
 
-const floorButtons =
-document.querySelectorAll(".floor-btn");
-
-let currentFloor = "1";
-
+const floorSelect = document.getElementById("floorSelect");
 const evacuationMap = document.getElementById("evacuationMap");
-
 const mapLocation = document.getElementById("mapLocation");
-
 const mapStatus = document.getElementById("mapStatus");
 
 // ======================================
-// Floor Names
+// FLOOR NAMES
 // ======================================
 
 const floorNames = {
-    "1": "Ground Floor",
-    "2": "2nd Floor",
-    "3": "3rd Floor",
-    "4": "4th Floor",
-    "5": "5th Floor",
-    "6": "6th Floor",
-    "7": "7th Floor"
+    1: "Ground Floor",
+    2: "2nd Floor",
+    3: "3rd Floor",
+    4: "4th Floor",
+    5: "5th Floor",
+    6: "6th Floor",
+    7: "7th Floor"
 };
 
 // ======================================
-// Load Map
+// MAP PATHS
 // ======================================
 
-function loadFloor(floor){
+const maps = {
 
-    const buildingName =
-        building === "main"
-            ? "Main Building"
-            : "Annex Building";
+    main: {
+
+        1: "images/maps/main/ground.png",
+        2: "images/maps/main/2nd.png",
+        3: "images/maps/main/3rd.png",
+        4: "images/maps/main/4th.png",
+        5: "images/maps/main/5th.png",
+        6: "images/maps/main/6th.png",
+        7: "images/maps/main/7th.png"
+
+    },
+
+    annex: {
+
+        1: "images/maps/annex/ground.png",
+        2: "images/maps/annex/2nd.png",
+        3: "images/maps/annex/3rd.png"
+
+    }
+
+};
+
+// ======================================
+// LOAD MAP
+// ======================================
+
+function loadFloor(){
+
+    const floor = floorSelect.value;
+
+    const image =
+        maps[building]?.[floor] ||
+        "images/maps/placeholder.png";
+
+    evacuationMap.src = image;
 
     mapLocation.textContent =
-        `${buildingName} • ${floorNames[floor]}`;
-
-    const imagePath =
-        `images/maps/${building}/${floor}.png`;
-
-    evacuationMap.src = imagePath;
-
-    evacuationMap.onload = function(){
-
-        mapStatus.textContent =
-            "Official evacuation map.";
-
-    };
-
-    evacuationMap.onerror = function(){
-
-        this.onerror = null;
-
-        this.src = "images/maps/placeholder.png";
-
-        mapStatus.textContent =
-            "Evacuation map will appear here after upload.";
-
-    };
+        `${building === "main"
+        ? "Main Building"
+        : "Annex Building"} • ${floorNames[floor]}`;
 
 }
 
+evacuationMap.onload = () => {
+
+    mapStatus.textContent =
+    "Official evacuation map loaded.";
+
+};
+
+evacuationMap.onerror = () => {
+
+    evacuationMap.src =
+    "images/maps/placeholder.png";
+
+    mapStatus.textContent =
+    "Map not uploaded yet.";
+
+};
+
+floorSelect.addEventListener("change", loadFloor);
+
+loadFloor();
+
 // ======================================
-// Floor Dropdown
-// ======================================
-
-floorSelect.addEventListener("change", function(){
-
-    loadFloor(this.value);
-
-});
-
-// Load default floor
-loadFloor(floorSelect.value);
-
-// ======================================
-// Safety Tips
+// SAFETY TIPS
 // ======================================
 
 const before = [
 
-    "Know the nearest emergency exit.",
+"Know the nearest emergency exit.",
 
-    "Locate the nearest fire extinguisher.",
+"Locate the nearest fire extinguisher.",
 
-    "Familiarize yourself with the evacuation route.",
+"Familiarize yourself with evacuation routes.",
 
-    "Participate in evacuation drills."
+"Participate in emergency drills."
 
 ];
 
 const during = [
 
-    "Remain calm.",
+"Remain calm.",
 
-    "Follow evacuation signs.",
+"Follow evacuation signs.",
 
-    "Do not push or run.",
+"Do not push or run.",
 
-    "Use the nearest staircase.",
+"Use the nearest staircase.",
 
-    "Proceed to the assembly area."
+"Proceed immediately to the assembly area."
 
 ];
 
 const after = [
 
-    "Stay at the assembly area.",
+"Stay at the assembly area.",
 
-    "Wait for official instructions.",
+"Wait for official instructions.",
 
-    "Never re-enter the building until cleared."
+"Do not re-enter until authorities declare the building safe."
 
 ];
 
 // ======================================
-// Populate Lists
+// POPULATE LIST
 // ======================================
 
 function populateList(id, items){
@@ -146,7 +161,7 @@ function populateList(id, items){
 
     list.innerHTML = "";
 
-    items.forEach(item=>{
+    items.forEach(item => {
 
         list.innerHTML += `
 
@@ -165,7 +180,5 @@ function populateList(id, items){
 }
 
 populateList("beforeList", before);
-
 populateList("duringList", during);
-
 populateList("afterList", after);

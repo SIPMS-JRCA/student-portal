@@ -1,31 +1,22 @@
 /* ==========================================
-   GUIDE DETAILS V2
+   GUIDE DETAILS
 ========================================== */
 
 /* Page Header */
 
 .page-header{
-
     margin-bottom:30px;
-
 }
 
 .page-header h1{
-
     font-size:38px;
-
     color:#1E3A5F;
-
     margin-bottom:10px;
-
 }
 
 .page-header p{
-
     color:#64748B;
-
     font-size:17px;
-
 }
 
 /* ==========================================
@@ -33,17 +24,11 @@
 ========================================== */
 
 .card{
-
-    background:white;
-
+    background:#fff;
     border-radius:22px;
-
     padding:30px;
-
     box-shadow:0 10px 30px rgba(0,0,0,.08);
-
     margin-bottom:30px;
-
 }
 
 /* ==========================================
@@ -51,52 +36,77 @@
 ========================================== */
 
 .floor-select{
-
     width:100%;
-
     padding:16px 20px;
-
     border:1px solid #D6DFEA;
-
     border-radius:14px;
-
-    background:white;
-
+    background:#fff;
     font-size:16px;
-
     color:#173A63;
-
     font-weight:600;
-
     cursor:pointer;
-
     transition:.25s;
-
 }
 
 .floor-select:focus{
-
     outline:none;
-
     border-color:#2563EB;
-
     box-shadow:0 0 0 4px rgba(37,99,235,.15);
-
 }
 
 /* ==========================================
-   Evacuation Map
+   MAP
 ========================================== */
 
 .map-card{
-
     text-align:center;
+}
+
+/* ===========================
+   Desktop Map Layout
+=========================== */
+
+.map-layout{
+
+    display:grid;
+
+    grid-template-columns: 4fr 1.2fr;
+
+    gap:25px;
+
+    align-items:start;
 
 }
 
-.map-card h2{
+.map-viewer{
 
-    margin-bottom:20px;
+    width:100%;
+
+    max-width:900px;
+
+    margin:auto;
+
+    background:#F8FAFC;
+
+    border:1px solid #E2E8F0;
+
+    border-radius:18px;
+
+    padding:15px;
+
+}
+
+/* ===========================
+   Desktop / Mobile Layout
+=========================== */
+
+@media(max-width:900px){
+
+    .map-layout{
+
+        grid-template-columns:1fr;
+
+    }
 
 }
 
@@ -104,33 +114,33 @@
 
     width:100%;
 
-    height:600px;
+    max-width:1100px;
 
-    object-fit:contain;
+    height:auto;
 
-    background:#F8FAFC;
+    display:block;
 
-    border:2px dashed #D6DFEA;
+    border-radius:12px;
 
-    border-radius:18px;
-
-    padding:20px;
-
-    margin:25px 0;
+    box-shadow:0 8px 25px rgba(0,0,0,.10);
 
 }
 
 #mapLocation{
 
+    margin-top:20px;
+
     color:#1E3A5F;
 
     font-size:22px;
 
-    margin-bottom:10px;
+    font-weight:700;
 
 }
 
 #mapStatus{
+
+    margin-top:8px;
 
     color:#64748B;
 
@@ -178,21 +188,25 @@
 
     display:grid;
 
-    grid-template-columns:repeat(3,minmax(320px,1fr));
+    grid-template-columns:repeat(3,1fr);
 
     gap:25px;
-
-    margin-top:30px;
-
-    align-items:start;
 
 }
 
 .tips-grid .card{
 
-    width:100%;
+    margin-bottom:0;
 
-    min-height:100%;
+}
+
+.tips-grid h2{
+
+    color:#1E3A5F;
+
+    font-size:24px;
+
+    margin-bottom:15px;
 
 }
 
@@ -202,7 +216,7 @@
 
     padding:0;
 
-    margin-top:20px;
+    margin:0;
 
 }
 
@@ -210,17 +224,17 @@
 
     display:flex;
 
-    align-items:flex-start;
-
     gap:12px;
 
-    padding:14px 0;
+    align-items:flex-start;
+
+    padding:12px 0;
 
     border-bottom:1px solid #EEF2F7;
 
-    line-height:1.7;
-
     color:#475569;
+
+    line-height:1.6;
 
 }
 
@@ -236,12 +250,10 @@
 
     margin-top:4px;
 
-    font-size:18px;
-
 }
 
 /* ==========================================
-   Responsive
+   Mobile
 ========================================== */
 
 @media (max-width:1000px){
@@ -262,52 +274,22 @@
 
     }
 
-    .legend-grid{
-
-        grid-template-columns:1fr;
-
-    }
-
     .card{
 
         padding:22px;
 
     }
 
-    .evacuation-map{
+    .legend-grid{
 
-        min-height:320px;
+        grid-template-columns:1fr;
 
     }
 
-}
+    .evacuation-map{
 
-.tips-grid .card h2{
+        width:100%;
 
-    display:flex;
-
-    align-items:center;
-
-    gap:10px;
-
-    font-size:26px;
-
-    margin-bottom:10px;
-
-}
-
-@media(max-width:768px){
-
-.evacuation-map{
-
-    height:320px;
-
-}
-
-.legend-grid{
-
-    grid-template-columns:1fr;
-
-}
+    }
 
 }
