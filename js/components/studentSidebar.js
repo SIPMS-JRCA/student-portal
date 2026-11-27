@@ -64,12 +64,6 @@ export function loadStudentSidebar(activePage) {
                     <span>Incident Reports</span>
                 </li>
 
-                <li class="${activePage==="profile"?"active":""}"
-                    onclick="location.href='profile.html'">
-                    <i class="fa-solid fa-user"></i>
-                    <span>Profile</span>
-                </li>
-
             </ul>
 
         </div>

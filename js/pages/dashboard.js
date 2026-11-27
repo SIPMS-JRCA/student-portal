@@ -1,10 +1,6 @@
 import { getEmergencyAlerts } from "../services/emergencyService.js";
 
-import { auth, db } from "../firebase.js";
-
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+import { db } from "../firebase.js";
 
 import {
     collection,
@@ -52,91 +48,45 @@ const badge =
 document.getElementById("alertBadge");
 
 // ======================================
-// AUTH
+// PUBLIC STUDENT DASHBOARD
 // ======================================
 
-onAuthStateChanged(auth, async (user)=>{
+function initializeDashboard() {
 
-    if(!user){
+    const hour = new Date().getHours();
 
-        window.location.href="login.html";
+    let greet = "Good Evening";
 
-        return;
-
+    if (hour < 12) {
+        greet = "Good Morning";
+    } else if (hour < 18) {
+        greet = "Good Afternoon";
     }
 
-    const userDoc =
-    await getDoc(doc(db,"users",user.uid));
+    if (greeting) {
+        greeting.textContent = `${greet}!`;
+    }
 
-    if(userDoc.exists()){
-
-        const data=userDoc.data();
-
-        const hour=new Date().getHours();
-
-        let greet="Good Evening";
-
-        if(hour<12){
-
-            greet="Good Morning";
-
-        }
-
-        else if(hour<18){
-
-            greet="Good Afternoon";
-
-        }
-
-        if (greeting) {
-
-            const fullName = [
-                data.firstName,
-                data.secondName,
-                data.lastName
-            ]
-            .filter(name => name && name.trim() !== "")
-            .join(" ");
-
-            greeting.textContent = `${greet}, ${fullName}!`;
-
-        }
-
-        if(currentDate){
-
-            currentDate.textContent=
-            new Date().toLocaleString(undefined,{
-                weekday:"long",
-                year:"numeric",
-                month:"long",
-                day:"numeric",
-                hour:"numeric",
-                minute:"2-digit"
+    if (currentDate) {
+        currentDate.textContent =
+            new Date().toLocaleString(undefined, {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "numeric",
+                minute: "2-digit"
             });
-
-        }
-
-        if(welcomeMessage){
-
-            welcomeMessage.textContent =
-            "Welcome back to the Safety Information and Preparedness Management System.";
-
-        }
-
     }
 
-    else{
-
-        if(usernameDisplay){
-
-            welcomeMessage.textContent =
-            "User data not found.";
-
-        }
-
+    if (welcomeMessage) {
+        welcomeMessage.textContent =
+            "Welcome to the Safety Information and Preparedness Management System.";
     }
 
-});
+}
+
+initializeDashboard();
 
 // ======================================
 // DASHBOARD STATS

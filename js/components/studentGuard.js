@@ -1,19 +1,9 @@
-import { auth } from "../firebase.js";
 
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+/*
+ * Student pages are publicly accessible.
+ * No authentication is required.
+ */
 
-export function protectStudentPage(){
-
-    onAuthStateChanged(auth,(user)=>{
-
-        if(!user){
-
-            location.href="login.html";
-
-        }
-
-    });
-
+export function protectStudentPage() {
+    return true;
 }
