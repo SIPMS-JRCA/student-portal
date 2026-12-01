@@ -1,154 +1,220 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Announcements | SIPMS</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/announcements-modern.css">
 
-    <link rel="stylesheet" href="css/dashboard-v2.css">
-
-    <link rel="stylesheet" href="css/announcements.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
-
-            <div class="brand-text">
-
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
-
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
-
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
-                </span>
-
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
-
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
             </div>
-
         </div>
 
-    </div>
+        <div class="nav-label">MAIN MENU</div>
 
-    <div class="topbar-right">
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-        <button id="notificationBell" class="icon-btn">
+            <a href="guides.html" class="nav-link">
+                <span>▤</span> Safety Guides
+            </a>
 
-            <i class="fa-solid fa-bell"></i>
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
 
-            <span id="notificationCount">0</span>
+            <a href="announcements.html" class="nav-link active">
+                <span>▣</span> Announcements & Alerts
+            </a>
 
-        </button>
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
 
-    </div>
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
 
-</header>
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
 
-<div id="notificationPanel" class="notification-panel">
+    </aside>
 
-    <h3>Notifications</h3>
+    <!-- MAIN CONTENT -->
 
-    <div id="notificationList">
+    <main class="main-content">
 
-        No notifications.
+        <header class="topbar">
 
-    </div>
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
 
-</div>
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
+                </span>
 
-<div class="dashboard">
+                <h1>Announcements & Alerts</h1>
+            </div>
 
-    <aside class="sidebar"></aside>
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
 
-    <main class="content">
+        </header>
 
-        <section class="page-header">
+        <!-- INTRODUCTION -->
 
-            <h1>Announcements</h1>
+        <section class="guides-welcome">
 
-            <p>
-                View the latest school announcements, emergency alerts, and campus safety updates.
-            </p>
+            <div>
+                <span class="eyebrow">SCHOOL INFORMATION CENTER</span>
+
+                <h2>Stay informed. Stay alert. Stay safe.</h2>
+
+                <p>
+                    View the latest school announcements, emergency
+                    alerts, and important campus safety updates
+                    published by the administration.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
 
         </section>
 
-        <section class="search-section">
+        <!-- ANNOUNCEMENTS -->
 
-            <div class="search-box">
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Latest Announcements</h2>
+                    <p>
+                        Browse the latest updates and search for
+                        specific announcements.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+
+            <div class="announcement-search">
 
                 <i class="fa-solid fa-magnifying-glass"></i>
 
                 <input
                     type="text"
                     id="searchAnnouncement"
-                    placeholder="Search announcements...">
+                    placeholder="Search announcements..."
+                    aria-label="Search announcements">
+
+            </div>
+
+            <!-- ANNOUNCEMENT LIST -->
+
+            <div
+                id="announcementList"
+                class="announcement-grid"
+                aria-live="polite">
+
+                <div class="announcement-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Loading announcements...</p>
+                </div>
 
             </div>
 
         </section>
 
-        <section
-            id="announcementList"
-            class="announcement-grid">
+        <!-- FOOTER -->
 
-            <div class="announcement-loading">
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
 
-                <i class="fa-solid fa-spinner fa-spin"></i>
-
-                <p>Loading announcements...</p>
-
-            </div>
-
-        </section>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
     </main>
 
 </div>
 
-<script type="module">
+<!-- MOBILE SIDEBAR -->
 
-import { loadStudentSidebar }
-from "./js/components/studentSidebar.js";
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-loadStudentSidebar("announcements");
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
+
+<!-- FIREBASE ANNOUNCEMENTS -->
 
 <script type="module" src="js/pages/announcements.js"></script>
 
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

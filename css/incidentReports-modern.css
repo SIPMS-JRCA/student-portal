@@ -1,0 +1,200 @@
+
+/* ======================================
+   INCIDENT REPORT INTRODUCTION
+====================================== */
+
+.report-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 30px;
+    margin-bottom: 35px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(20, 40, 70, 0.04);
+}
+
+.report-welcome h2 {
+    margin: 9px 0;
+    color: var(--primary, #183b68);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.report-welcome p {
+    max-width: 650px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.report-welcome-icon {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #e8f0ff;
+    color: #2862b2;
+    font-size: 32px;
+}
+
+/* ======================================
+   REPORT SECTION
+====================================== */
+
+.report-section {
+    max-width: 850px;
+    margin-bottom: 40px;
+}
+
+.report-section .section-heading {
+    margin-bottom: 18px;
+}
+
+.report-card {
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(20, 40, 70, 0.04);
+}
+
+/* ======================================
+   FORM FIELDS
+====================================== */
+
+#incidentForm {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #263b56;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #263b56;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 46px;
+}
+
+.form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9aa6b5;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2862b2;
+    box-shadow: 0 0 0 3px rgba(40, 98, 178, 0.10);
+}
+
+.form-hint {
+    color: #8491a3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ======================================
+   SUBMIT BUTTON
+====================================== */
+
+.report-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    min-width: 175px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #183b68;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.report-submit-button:hover {
+    background: #24558d;
+    transform: translateY(-1px);
+}
+
+.report-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 760px) {
+    .report-welcome {
+        padding: 23px;
+    }
+
+    .report-welcome h2 {
+        font-size: 21px;
+    }
+
+    .report-card {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 500px) {
+    .report-welcome {
+        padding: 20px;
+    }
+
+    .report-welcome-icon {
+        display: none;
+    }
+
+    .report-card {
+        padding: 18px;
+    }
+
+    .report-submit-button {
+        width: 100%;
+    }
+}

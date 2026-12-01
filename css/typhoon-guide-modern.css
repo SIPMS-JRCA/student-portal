@@ -1,0 +1,210 @@
+
+/* =====================================
+   TYPHOON SAFETY GUIDE
+   SIPMS MODERN DESIGN
+===================================== */
+
+.typhoon-welcome {
+    margin-bottom: 28px;
+}
+
+.typhoon-welcome-icon {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+/* SECTION LAYOUT */
+
+.typhoon-guide-section {
+    margin-bottom: 28px;
+}
+
+.typhoon-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.typhoon-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+    background: #e0f2fe;
+    color: #0284c7;
+    font-size: 19px;
+}
+
+.typhoon-section-heading h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.typhoon-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* OVERVIEW */
+
+.typhoon-overview-card,
+.typhoon-instruction-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.typhoon-overview-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* TYPHOON STAGES */
+
+.stages-heading-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.typhoon-stages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.typhoon-stage-card {
+    min-width: 0;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.typhoon-stage-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.typhoon-stage-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.prepare-stage-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.indoors-stage-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.recover-stage-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.typhoon-stage-card h3 {
+    margin: 0 0 9px;
+    color: #172554;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.typhoon-stage-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* BEFORE, DURING, AFTER */
+
+.before-typhoon-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.during-typhoon-icon {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.after-typhoon-icon {
+    background: #fef3c7;
+    color: #ca8a04;
+}
+
+.typhoon-instruction-card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.typhoon-instruction-card li {
+    padding-left: 5px;
+    margin: 10px 0;
+
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.typhoon-instruction-card li::marker {
+    color: #0284c7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .typhoon-stages-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .typhoon-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .typhoon-overview-card,
+    .typhoon-instruction-card {
+        padding: 18px;
+    }
+
+    .typhoon-stages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .typhoon-stage-card {
+        padding: 18px;
+    }
+
+    .typhoon-instruction-card li {
+        font-size: 12px;
+    }
+}

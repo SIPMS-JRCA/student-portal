@@ -1,280 +1,239 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Student Dashboard | SIPMS</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/theme.css">
-    <link rel="stylesheet" href="css/dashboard-v2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+
+    <script type="module" src="js/dashboard-modern.js"></script>
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
-
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
-
-            <img src="images/JRCA LOGO.jpg"
-                 alt="JRCA Logo"
-                 class="brand-logo">
-
-            <div class="brand-text">
-
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
-
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
-
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
-                </span>
-
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
-
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
             </div>
-
         </div>
 
-    </div>
+        <div class="nav-label">MAIN MENU</div>
 
-    <div class="topbar-right">
+        <nav>
+            <a href="dashboard.html" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
 
-        <button id="notificationBell" class="icon-btn">
+            <a href="guides.html" class="nav-link">
+                <span>▤</span> Safety Guides
+            </a>
 
-            <i class="fa-solid fa-bell"></i>
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
 
-            <span id="notificationCount">0</span>
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
 
-        </button>
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
 
-    </div>
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
 
-</header>
-
-<div id="notificationPanel" class="notification-panel">
-
-    <h3>Notifications</h3>
-
-    <div id="notificationList">
-
-        No notifications.
-
-    </div>
-
-</div>
-
-<div class="dashboard">
-
-    <!-- Sidebar is filled by studentSidebar.js -->
-    <aside class="sidebar"></aside>
-
-    <main class="content">
-
-        <!-- HERO -->
-
-        <section class="hero">
-
-            <div class="hero-left">
-
-                <h1 id="greeting">
-                    Good Morning!
-                </h1>
-
-                <p id="currentDate">
-                    Loading date...
-                </p>
-
-                <p id="usernameDisplay">
-                    Welcome back.
-                </p>
-
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
             </div>
-
-        </section>
-
-        <!-- STATS -->
-
-        <div class="stats-grid">
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                <h2 id="announcementCount">0</h2>
-
-                <p>Announcements</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-bell"></i>
-
-                <h2 id="notificationCountCard">0</h2>
-
-                <p>Notifications</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-book-open"></i>
-
-                <h2>4</h2>
-
-                <p>Safety Guides</p>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-phone"></i>
-
-                <h2>4</h2>
-
-                <p>Emergency Contacts</p>
-
-            </div>
-
         </div>
 
-        <!-- STATUS -->
+    </aside>
 
-        <section id="alertBanner" class="status-card normal">
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
 
             <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
+                </span>
 
-                <h2 id="alertTitle">
+                <h1>Student Dashboard</h1>
+            </div>
 
-                    🟢 Campus Safety Status
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements"
+            >
+                ♢
+            </a>
 
-                </h2>
+        </header>
 
-                <p id="alertMessage">
+        <section class="welcome-section">
 
-                    Current Status:
-                    <strong>Normal Operations</strong>
+            <div>
+                <span class="eyebrow">WELCOME TO SIPMS</span>
 
+                <h2>Your Safety Matters.</h2>
+
+                <p>
+                    Access important school safety information,
+                    emergency procedures, and preparedness resources.
                 </p>
-
-                <small id="alertInstruction">
-
-                    No active emergency alerts.
-
-                </small>
-
             </div>
 
-            <div id="alertBadge" class="status-badge">
-
-                SAFE
-
-            </div>
+            <div class="welcome-icon">✚</div>
 
         </section>
 
-        <!-- DASHBOARD GRID -->
+        <section class="summary-section">
 
-        <div class="dashboard-grid">
+            <div class="section-heading">
+                <h2>Safety Overview</h2>
+                <p>A quick overview of the latest school safety updates.</p>
+            </div>
 
-            <div class="dashboard-card">
+            <div class="summary-grid">
 
-                <h2>
+                <div class="summary-card">
+                    <div class="summary-icon summary-blue">▣</div>
+                    <div>
+                        <p>Announcements</p>
+                        <h3 id="summaryAnnouncements">—</h3>
+                    </div>
+                </div>
 
-                    📢 Featured Announcement
+                <div class="summary-card">
+                    <div class="summary-icon summary-red">⚠</div>
+                    <div>
+                        <p>Emergency Alerts</p>
+                        <h3 id="summaryEmergencies">—</h3>
+                    </div>
+                </div>
 
-                </h2>
+                <div class="summary-card">
+                    <div class="summary-icon summary-orange">☁</div>
+                    <div>
+                        <p>Weather Advisories</p>
+                        <h3 id="summaryWeather">—</h3>
+                    </div>
+                </div>
 
-                <div id="announcement">
-
-                    Loading latest announcement...
-
+                <div class="summary-card">
+                    <div class="summary-icon summary-green">◷</div>
+                    <div>
+                        <p>Upcoming Drills</p>
+                        <h3 id="summaryDrills">—</h3>
+                    </div>
                 </div>
 
             </div>
 
-            <div class="dashboard-card">
+        </section>
 
-                <h2>
+        <section class="section-heading">
+            <div>
+                <h2>Quick Access</h2>
+                <p>Find important safety resources quickly.</p>
+            </div>
+        </section>
 
-                    🚨 Emergency Contacts
+        <section class="quick-grid">
 
-                </h2>
+            <a href="guides.html" class="quick-card">
+                <div class="card-icon blue">▤</div>
+                <h3>Safety Guides</h3>
+                <p>Learn safety procedures and emergency protocols.</p>
+                <span class="card-action">Explore guides →</span>
+            </a>
 
-                <ul>
+            <a href="announcements.html" class="quick-card">
+                <div class="card-icon orange">⚠</div>
+                <h3>Announcements & Alerts</h3>
+                <p>Read important school announcements and advisories.</p>
+                <span class="card-action">View updates →</span>
+            </a>
 
-                    <li>🚓 Police — 911</li>
-                    <br>
+            <a href="contacts.html" class="quick-card">
+                <div class="card-icon green">☎</div>
+                <h3>Emergency Contacts</h3>
+                <p>Find important emergency contact information.</p>
+                <span class="card-action">View contacts →</span>
+            </a>
 
-                    <li>🚒 Fire Department — 911</li>
-                    <br>
+            <a href="incidentReports.html" class="quick-card">
+                <div class="card-icon purple">⚑</div>
+                <h3>Incident Reports</h3>
+                <p>Submit a report about a school safety incident.</p>
+                <span class="card-action">Submit report →</span>
+            </a>
 
-                    <li>🚑 Ambulance — 911</li>
-                    <br>
+        </section>
 
-                    <li>🏫 School Office</li>
+        <section class="emergency-section">
 
-                </ul>
+            <div>
+                <span class="emergency-label">
+                    EMERGENCY PREPAREDNESS
+                </span>
 
+                <h2>Know what to do before an emergency happens.</h2>
+
+                <p>
+                    Familiarize yourself with school safety procedures
+                    and follow instructions from authorized school personnel.
+                </p>
+
+                <a href="guides.html" class="emergency-button">
+                    View Safety Procedures →
+                </a>
             </div>
 
-        </div>
+            <div class="emergency-symbol">!</div>
 
-        <!-- RECENT ACTIVITY -->
+        </section>
 
-        <div class="dashboard-card">
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
 
-            <h2>
-
-                🕒 Recent Activity
-
-            </h2>
-
-            <div id="recentActivity">
-
-                Loading activity...
-
-            </div>
-
-        </div>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
     </main>
 
 </div>
 
-<script type="module">
-
-import { loadStudentSidebar }
-from "./js/components/studentSidebar.js";
-
-loadStudentSidebar("dashboard");
-
-</script>
-
-<script type="module" src="js/pages/dashboard.js"></script>
-
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

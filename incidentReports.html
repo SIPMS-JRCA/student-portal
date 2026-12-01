@@ -1,283 +1,272 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Incident Reports | SIPMS</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/theme.css">
-
-    <link rel="stylesheet" href="css/dashboard-v2.css">
-
-    <link rel="stylesheet" href="css/incidentReports.css">
-
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/incidentReports-modern.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
-
-            <i class="fa-solid fa-bars"></i>
-
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-            <img src="images/JRCA LOGO.jpg"
-                 class="brand-logo">
-
-            <div class="brand-text">
-
-                <h2 class="desktop-title">
-
-                    JESUS REIGNS CHRISTIAN ACADEMY
-
-                </h2>
-
-                <h2 class="mobile-title">
-
-                    JRCA
-
-                </h2>
-
-                <span class="desktop-subtitle">
-
-                    Safety Information and Preparedness Management System
-
-                </span>
-
-                <span class="mobile-subtitle">
-
-                    SIPMS
-
-                </span>
-
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
             </div>
-
         </div>
 
-    </div>
+        <div class="nav-label">MAIN MENU</div>
 
-    <div class="topbar-right">
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-        <button id="notificationBell"
-                class="icon-btn">
+            <a href="guides.html" class="nav-link">
+                <span>▤</span> Safety Guides
+            </a>
 
-            <i class="fa-solid fa-bell"></i>
+            <a href="incidentReports.html" class="nav-link active">
+                <span>⚑</span> Incident Reports
+            </a>
 
-            <span id="notificationCount">
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
 
-                0
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
 
-            </span>
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
 
-        </button>
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
 
-    </div>
+    </aside>
 
-</header>
+    <!-- MAIN CONTENT -->
 
-<div id="notificationPanel"
-     class="notification-panel">
+    <main class="main-content">
 
-    <h3>
+        <header class="topbar">
 
-        Notifications
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
 
-    </h3>
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
+                </span>
 
-    <div id="notificationList">
+                <h1>Incident Reports</h1>
+            </div>
 
-        No notifications.
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
 
-    </div>
+        </header>
 
-</div>
+        <!-- INTRODUCTION -->
 
-<div class="dashboard">
+        <section class="report-welcome">
 
-    <aside class="sidebar"></aside>
+            <div>
+                <span class="eyebrow">SCHOOL SAFETY REPORTING</span>
 
-    <main class="content">
+                <h2>Your report helps keep our school safe.</h2>
 
-        <section class="page-header">
+                <p>
+                    Use this form to report accidents, hazards,
+                    bullying, damaged facilities, or other safety
+                    concerns within the school.
+                </p>
+            </div>
 
-            <h1>
-
-                📝 Incident Reports
-
-            </h1>
-
-            <p>
-
-                Report accidents, hazards, bullying, damaged facilities, or other safety concerns.
-
-            </p>
+            <div class="report-welcome-icon">
+                <i class="fa-solid fa-clipboard-list"></i>
+            </div>
 
         </section>
 
         <!-- REPORT FORM -->
 
-        <section class="report-card">
+        <section class="report-section">
 
-            <h2>
-
-                Submit an Incident Report
-
-            </h2>
-
-            <form id="incidentForm">
-
-                <div class="form-group">
-                    <label for="studentName">Your Name</label>
-                    <input
-                        type="text"
-                        id="studentName"
-                        placeholder="Enter your full name"
-                        maxlength="100"
-                        required>
+            <div class="section-heading">
+                <div>
+                    <h2>Submit an Incident Report</h2>
+                    <p>
+                        Provide accurate details so the school
+                        can review and respond to your report.
+                    </p>
                 </div>
+            </div>
 
-                <div class="form-group">
+            <div class="report-card">
 
-                    <label>
+                <form id="incidentForm">
 
-                        Incident Type
+                    <div class="form-group">
 
-                    </label>
+                        <label for="studentName">Your Name</label>
 
-                    <select id="incidentType" required>
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required>
 
-                        <option value="">
+                    </div>
 
-                            Select Incident
+                    <div class="form-group">
 
-                        </option>
+                        <label for="incidentType">Incident Type</label>
 
-                        <option>
+                        <select id="incidentType" required>
 
-                            Accident
+                            <option value="">Select Incident</option>
+                            <option>Accident</option>
+                            <option>Fire</option>
+                            <option>Medical Emergency</option>
+                            <option>Bullying</option>
+                            <option>Damaged Facility</option>
+                            <option>Suspicious Activity</option>
+                            <option>Other</option>
 
-                        </option>
+                        </select>
 
-                        <option>
+                    </div>
 
-                            Fire
+                    <div class="form-group">
 
-                        </option>
+                        <label for="location">Location</label>
 
-                        <option>
+                        <input
+                            type="text"
+                            id="location"
+                            placeholder="Example: Room 204"
+                            maxlength="200"
+                            required>
 
-                            Medical Emergency
+                    </div>
 
-                        </option>
+                    <div class="form-group">
 
-                        <option>
+                        <label for="description">Description</label>
 
-                            Bullying
+                        <textarea
+                            id="description"
+                            rows="6"
+                            maxlength="3000"
+                            placeholder="Describe what happened..."
+                            required></textarea>
 
-                        </option>
+                        <span class="form-hint">
+                            Include relevant details such as what happened,
+                            where it happened, and when it happened.
+                        </span>
 
-                        <option>
+                    </div>
 
-                            Damaged Facility
+                    <button
+                        id="submitReport"
+                        type="submit"
+                        class="report-submit-button">
 
-                        </option>
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit Report
 
-                        <option>
+                    </button>
 
-                            Suspicious Activity
+                </form>
 
-                        </option>
-
-                        <option>
-
-                            Other
-
-                        </option>
-
-                    </select>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>
-
-                        Location
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="location"
-                        placeholder="Example: Room 204"
-                        required>
-
-                </div>
-
-                <div class="form-group">
-
-                    <label>
-
-                        Description
-
-                    </label>
-
-                    <textarea
-                        id="description"
-                        rows="6"
-                        placeholder="Describe what happened..."
-                        required></textarea>
-
-                </div>
-
-                <button
-                    id="submitReport"
-                    type="submit"
-                    class="primary-btn">
-
-                    <i class="fa-solid fa-paper-plane"></i>
-
-                    Submit Report
-
-                </button>
-
-            </form>
+            </div>
 
         </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
+
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
     </main>
 
 </div>
 
-<script type="module">
+<!-- MOBILE SIDEBAR -->
 
-import { loadStudentSidebar }
-from "./js/components/studentSidebar.js";
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-loadStudentSidebar("incidentReports");
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
+
+<!-- INCIDENT REPORT FUNCTIONALITY -->
 
 <script type="module" src="js/pages/incidentReports.js"></script>
 
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

@@ -1,268 +1,342 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Flood Safety Guide | SIPMS</title>
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Flood Safety Guide | SIPMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/dashboard-v2.css">
-<link rel="stylesheet" href="css/fire-guide.css">
-
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/flood-guide-modern.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
+            </div>
+        </div>
 
-            <div class="brand-text">
+        <div class="nav-label">MAIN MENU</div>
 
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
+            <a href="guides.html" class="nav-link active">
+                <span>▤</span> Safety Guides
+            </a>
 
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
+
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
+
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
+
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
                 </span>
 
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
+                <h1>Flood Safety Guide</h1>
+            </div>
+
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+
+        <section class="guides-welcome flood-welcome">
+
+            <div>
+                <span class="eyebrow">HAZARD PREPAREDNESS</span>
+
+                <h2>Be prepared. Move to safety. Stay alert.</h2>
+
+                <p>
+                    Learn how to prepare before flooding, respond safely
+                    during a flood, and protect yourself after floodwaters
+                    have subsided. Always follow official warnings and
+                    evacuation instructions.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon flood-welcome-icon">
+                <i class="fa-solid fa-house-flood-water"></i>
+            </div>
+
+        </section>
+
+        <!-- OVERVIEW -->
+
+        <section class="flood-guide-section" id="overview">
+
+            <div class="flood-section-heading">
+                <div class="flood-section-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div>
+                    <h2>Flood Safety Overview</h2>
+                    <p>Understanding the risks of flooding</p>
+                </div>
+            </div>
+
+            <div class="flood-overview-card">
+                <p>
+                    Floods can happen during heavy rainfall, typhoons,
+                    or when rivers and drainage systems overflow.
+                    Floodwater can rise quickly and may contain harmful
+                    contaminants or hidden hazards. Every student should
+                    know how to prepare, move to a safe location, follow
+                    evacuation instructions, and avoid dangerous
+                    floodwater.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- FLOOD PREPAREDNESS LEVELS -->
+
+        <section class="flood-guide-section">
+
+            <div class="flood-section-heading">
+                <div class="flood-section-icon flood-level-heading-icon">
+                    <i class="fa-solid fa-water"></i>
+                </div>
+
+                <div>
+                    <h2>Flood Preparedness Levels</h2>
+                    <p>Important actions as flood risks increase</p>
+                </div>
+            </div>
+
+            <div class="flood-level-grid">
+
+                <article class="flood-level-box">
+                    <div class="flood-level-letter">1</div>
+                    <h3>Prepare</h3>
+                    <p>
+                        Monitor official weather updates and prepare
+                        emergency supplies.
+                    </p>
+                </article>
+
+                <article class="flood-level-box">
+                    <div class="flood-level-letter">2</div>
+                    <h3>Be Ready</h3>
+                    <p>
+                        Stay alert, secure essential belongings, and
+                        prepare to evacuate if instructed.
+                    </p>
+                </article>
+
+                <article class="flood-level-box">
+                    <div class="flood-level-letter">3</div>
+                    <h3>Evacuate</h3>
+                    <p>
+                        Follow official evacuation instructions and
+                        move to designated safe areas or higher ground.
+                    </p>
+                </article>
 
             </div>
 
-        </div>
+            <p class="flood-level-note">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                These are general preparedness stages, not official
+                flood warning classifications. Follow the current
+                instructions issued by local authorities.
+            </p>
 
-    </div>
+        </section>
 
-    <div class="topbar-right">
+        <!-- BEFORE A FLOOD -->
 
-        <button id="notificationBell" class="icon-btn">
-            <i class="fa-solid fa-bell"></i>
-            <span id="notificationCount">0</span>
-        </button>
+        <section class="flood-guide-section" id="beforeFlood">
 
-    </div>
+            <div class="flood-section-heading">
+                <div class="flood-section-icon before-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
 
-</header>
+                <div>
+                    <h2>Before a Flood</h2>
+                    <p>Prepare and reduce risks before flooding occurs</p>
+                </div>
+            </div>
 
-<div id="notificationPanel" class="notification-panel">
+            <div class="flood-instruction-card">
+                <ul>
+                    <li>Monitor official weather advisories and local flood warnings.</li>
+                    <li>Prepare an emergency go bag with essential supplies.</li>
+                    <li>Know the nearest evacuation center and safe evacuation routes.</li>
+                    <li>Charge mobile phones and power banks.</li>
+                    <li>Keep important documents in waterproof bags or containers.</li>
+                    <li>Move valuable belongings and electrical devices to higher places when safe.</li>
+                    <li>Follow school announcements and instructions from authorities.</li>
+                </ul>
+            </div>
 
-<h3>Notifications</h3>
+        </section>
 
-<div id="notificationList">
+        <!-- DURING A FLOOD -->
 
-No notifications.
+        <section class="flood-guide-section" id="duringFlood">
 
-</div>
+            <div class="flood-section-heading">
+                <div class="flood-section-icon during-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
 
-</div>
+                <div>
+                    <h2>During a Flood</h2>
+                    <p>Respond calmly and move to a safe location</p>
+                </div>
+            </div>
 
-<div class="dashboard">
+            <div class="flood-instruction-card">
+                <ul>
+                    <li>Move to higher ground when flooding occurs or evacuation is ordered.</li>
+                    <li>Never walk, swim, or drive through floodwater.</li>
+                    <li>Stay away from rivers, drainage canals, and fast-moving water.</li>
+                    <li>Avoid touching electrical equipment if you are wet or standing in water.</li>
+                    <li>Turn off electricity only if it is safe to do so and authorities advise it.</li>
+                    <li>Follow evacuation instructions from school personnel and local authorities.</li>
+                    <li>Keep listening to official announcements for updates.</li>
+                </ul>
+            </div>
 
-<aside class="sidebar"></aside>
+        </section>
 
-<main class="content">
+        <!-- AFTER A FLOOD -->
 
-<section class="guide-hero">
+        <section class="flood-guide-section" id="afterFlood">
 
-<h1>🌊 Flood Safety Guide</h1>
+            <div class="flood-section-heading">
+                <div class="flood-section-icon after-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
 
-<p>
+                <div>
+                    <h2>After a Flood</h2>
+                    <p>Stay cautious while recovering from flooding</p>
+                </div>
+            </div>
 
-Learn how to prepare before, stay safe during, and recover after flooding.
+            <div class="flood-instruction-card">
+                <ul>
+                    <li>Wait for official clearance before returning to an affected area.</li>
+                    <li>Avoid floodwater because it may contain sewage, chemicals, or other contaminants.</li>
+                    <li>Stay away from fallen electrical wires and damaged electrical equipment.</li>
+                    <li>Drink only safe, clean water and follow official water safety advisories.</li>
+                    <li>Do not use electrical appliances until they have been checked and declared safe.</li>
+                    <li>Report damaged facilities and other hazards to school officials.</li>
+                    <li>Continue monitoring official announcements and safety instructions.</li>
+                </ul>
+            </div>
 
-</p>
+        </section>
 
-</section>
+        <!-- FOOTER -->
 
-<section class="guide-card" id="overview">
+        <footer>
+            <p>Safety Information & Preparedness Management System</p>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
-<h2>
-
-<i class="fa-solid fa-circle-info"></i>
-
-Overview
-
-</h2>
-
-<p>
-
-Floods can happen suddenly during heavy rains or typhoons. Knowing what to do before, during, and after a flood helps protect lives and reduces risks.
-
-</p>
-
-</section>
-
-<section class="guide-card">
-
-<h2>
-
-🌊 Flood Warning Levels
-
-</h2>
-
-<div class="race-grid">
-
-<div class="race-box">
-
-<h3>🟢</h3>
-
-<h4>Prepare</h4>
-
-<p>
-
-Monitor weather updates and prepare emergency supplies.
-
-</p>
-
-</div>
-
-<div class="race-box">
-
-<h3>🟡</h3>
-
-<h4>Be Ready</h4>
-
-<p>
-
-Be prepared to evacuate if floodwaters continue rising.
-
-</p>
-
-</div>
-
-<div class="race-box">
-
-<h3>🔴</h3>
-
-<h4>Evacuate</h4>
-
-<p>
-
-Move immediately to higher ground when instructed.
-
-</p>
+    </main>
 
 </div>
 
-</div>
+<!-- MOBILE SIDEBAR -->
 
-</section>
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-<section class="guide-card" id="beforeFire">
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
-<h2>
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
 
-🌧 Before a Flood
-
-</h2>
-
-<ul>
-
-<li>Monitor weather advisories.</li>
-
-<li>Prepare an emergency go bag.</li>
-
-<li>Know the nearest evacuation center.</li>
-
-<li>Charge mobile phones and power banks.</li>
-
-<li>Keep important documents in waterproof bags.</li>
-
-</ul>
-
-</section>
-
-<section class="guide-card" id="duringFire">
-
-<h2>
-
-🚨 During a Flood
-
-</h2>
-
-<ul>
-
-<li>Move to higher ground immediately.</li>
-
-<li>Avoid walking through floodwaters.</li>
-
-<li>Stay away from rivers and drainage canals.</li>
-
-<li>Turn off electricity if instructed.</li>
-
-<li>Follow evacuation orders.</li>
-
-</ul>
-
-</section>
-
-<section class="guide-card" id="afterFire">
-
-<h2>
-
-✅ After a Flood
-
-</h2>
-
-<ul>
-
-<li>Wait until authorities declare the area safe.</li>
-
-<li>Avoid contaminated floodwater.</li>
-
-<li>Check for damaged electrical wires.</li>
-
-<li>Drink only clean or boiled water.</li>
-
-<li>Report hazards to school officials.</li>
-
-</ul>
-
-</section>
-
-</main>
-
-</div>
-
-<script type="module">
-
-import { loadStudentSidebar }
-
-from "./js/components/studentSidebar.js";
-
-loadStudentSidebar("guides");
-
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
 
-<script type="module" src="js/pages/flood-guide.js"></script>
-
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

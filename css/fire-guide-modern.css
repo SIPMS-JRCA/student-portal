@@ -1,0 +1,199 @@
+
+/* =====================================
+   FIRE SAFETY GUIDE
+   SIPMS MODERN DESIGN
+===================================== */
+
+.fire-welcome {
+    margin-bottom: 28px;
+}
+
+.fire-welcome-icon {
+    background: #fff1e8;
+    color: #ea580c;
+}
+
+/* SECTION LAYOUT */
+
+.fire-guide-section {
+    margin-bottom: 28px;
+}
+
+.fire-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.fire-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 19px;
+}
+
+.fire-section-heading h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.fire-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.race-heading-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+/* OVERVIEW */
+
+.fire-overview-card,
+.fire-instruction-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.fire-overview-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* RACE GRID */
+
+.race-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.race-box {
+    min-width: 0;
+    padding: 21px 17px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.race-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.race-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+    background: #fff1e8;
+    color: #ea580c;
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.race-box h3 {
+    margin: 0 0 9px;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.race-box p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* BEFORE, DURING, AFTER */
+
+.before-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.during-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.after-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.fire-instruction-card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.fire-instruction-card li {
+    padding-left: 5px;
+    margin: 10px 0;
+
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.fire-instruction-card li::marker {
+    color: #ea580c;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .race-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .fire-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .fire-overview-card,
+    .fire-instruction-card {
+        padding: 18px;
+    }
+
+    .race-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .race-box {
+        padding: 18px;
+    }
+
+    .fire-instruction-card li {
+        font-size: 12px;
+    }
+}

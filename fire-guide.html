@@ -1,282 +1,336 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Fire Safety Guide | SIPMS</title>
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Fire Safety Guide | SIPMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/dashboard-v2.css">
-<link rel="stylesheet" href="css/fire-guide.css">
-
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/fire-guide-modern.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
+            </div>
+        </div>
 
-            <div class="brand-text">
+        <div class="nav-label">MAIN MENU</div>
 
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
+            <a href="guides.html" class="nav-link active">
+                <span>▤</span> Safety Guides
+            </a>
 
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
+
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
+
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
+
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
                 </span>
 
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
+                <h1>Fire Safety Guide</h1>
+            </div>
+
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+
+        <section class="guides-welcome fire-welcome">
+
+            <div>
+                <span class="eyebrow">HAZARD PREPAREDNESS</span>
+
+                <h2>Be alert. Prevent fires. Stay safe.</h2>
+
+                <p>
+                    Learn how to prepare, respond, and recover safely
+                    during fire emergencies. Familiarize yourself with
+                    evacuation procedures and follow school personnel's
+                    instructions.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon fire-welcome-icon">
+                <i class="fa-solid fa-fire-extinguisher"></i>
+            </div>
+
+        </section>
+
+        <!-- OVERVIEW -->
+
+        <section class="fire-guide-section" id="overview">
+
+            <div class="fire-section-heading">
+                <div class="fire-section-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div>
+                    <h2>Fire Safety Overview</h2>
+                    <p>Understanding the risks of fire emergencies</p>
+                </div>
+            </div>
+
+            <div class="fire-overview-card">
+                <p>
+                    Fire emergencies can spread rapidly and threaten
+                    lives within minutes. Every student should know
+                    how to prevent fires, respond calmly during
+                    emergencies, evacuate safely, and follow
+                    school procedures.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- RACE PROCEDURE -->
+
+        <section class="fire-guide-section">
+
+            <div class="fire-section-heading">
+                <div class="fire-section-icon race-heading-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div>
+                    <h2>RACE Fire Procedure</h2>
+                    <p>Important actions during a fire emergency</p>
+                </div>
+            </div>
+
+            <div class="race-grid">
+
+                <article class="race-box">
+                    <div class="race-letter">R</div>
+                    <h3>Rescue</h3>
+                    <p>
+                        Help anyone in immediate danger if it is safe
+                        to do so. Do not put yourself at risk.
+                    </p>
+                </article>
+
+                <article class="race-box">
+                    <div class="race-letter">A</div>
+                    <h3>Alarm</h3>
+                    <p>
+                        Activate the nearest fire alarm and notify
+                        school personnel or emergency authorities.
+                    </p>
+                </article>
+
+                <article class="race-box">
+                    <div class="race-letter">C</div>
+                    <h3>Confine</h3>
+                    <p>
+                        Close doors behind you when safe to help
+                        slow the spread of smoke and flames.
+                    </p>
+                </article>
+
+                <article class="race-box">
+                    <div class="race-letter">E</div>
+                    <h3>Evacuate</h3>
+                    <p>
+                        Leave immediately using the nearest safe
+                        exit and proceed to the designated assembly area.
+                    </p>
+                </article>
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
+        <!-- BEFORE A FIRE -->
 
-    <div class="topbar-right">
+        <section class="fire-guide-section" id="beforeFire">
 
-        <button id="notificationBell" class="icon-btn">
-            <i class="fa-solid fa-bell"></i>
-            <span id="notificationCount">0</span>
-        </button>
+            <div class="fire-section-heading">
+                <div class="fire-section-icon before-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
 
-    </div>
+                <div>
+                    <h2>Before a Fire</h2>
+                    <p>Prepare and help prevent fire emergencies</p>
+                </div>
+            </div>
 
-</header>
+            <div class="fire-instruction-card">
+                <ul>
+                    <li>Know the nearest emergency exits.</li>
+                    <li>Locate fire extinguishers and other safety equipment.</li>
+                    <li>Avoid overloading electrical outlets.</li>
+                    <li>Report damaged electrical equipment.</li>
+                    <li>Participate in fire drills seriously.</li>
+                </ul>
+            </div>
 
-<div id="notificationPanel" class="notification-panel">
+        </section>
 
-<h3>Notifications</h3>
+        <!-- DURING A FIRE -->
 
-<div id="notificationList">
+        <section class="fire-guide-section" id="duringFire">
 
-No notifications.
+            <div class="fire-section-heading">
+                <div class="fire-section-icon during-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
 
-</div>
+                <div>
+                    <h2>During a Fire</h2>
+                    <p>Respond calmly and evacuate safely</p>
+                </div>
+            </div>
 
-</div>
+            <div class="fire-instruction-card">
+                <ul>
+                    <li>Stay calm and listen to school personnel.</li>
+                    <li>Activate the nearest fire alarm if safe to do so.</li>
+                    <li>Leave immediately using the nearest safe exit.</li>
+                    <li>Never use elevators during a fire.</li>
+                    <li>Stay low if smoke is present and follow the evacuation route.</li>
+                    <li>Proceed directly to the designated assembly area.</li>
+                </ul>
+            </div>
 
-<div class="dashboard">
+        </section>
 
-<aside class="sidebar"></aside>
+        <!-- AFTER A FIRE -->
 
-<main class="content">
+        <section class="fire-guide-section" id="afterFire">
 
-<section class="guide-hero">
+            <div class="fire-section-heading">
+                <div class="fire-section-icon after-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
 
-<h1>🔥 Fire Safety Guide</h1>
+                <div>
+                    <h2>After a Fire</h2>
+                    <p>Stay safe after evacuating</p>
+                </div>
+            </div>
 
-<p>
+            <div class="fire-instruction-card">
+                <ul>
+                    <li>Wait for official clearance from authorized personnel.</li>
+                    <li>Do not re-enter the building until it is declared safe.</li>
+                    <li>Report missing classmates to teachers or emergency personnel.</li>
+                    <li>Seek medical attention if needed.</li>
+                </ul>
+            </div>
 
-Learn how to prepare, respond, and recover safely during fire emergencies.
+        </section>
 
-</p>
+        <!-- FOOTER -->
 
-</section>
+        <footer>
+            <p>Safety Information & Preparedness Management System</p>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
-<section class="guide-card" id="overview">
-
-<h2>
-
-<i class="fa-solid fa-circle-info"></i>
-
-Overview
-
-</h2>
-
-<p>
-
-Fire emergencies can spread rapidly and threaten lives within minutes. Every student should know how to prevent fires, respond calmly during emergencies, evacuate safely, and follow school procedures.
-
-</p>
-
-</section>
-
-<section class="guide-card" id="beforeFire">
-
-<section class="guide-card">
-
-<h2>
-
-🚨 RACE Fire Procedure
-
-</h2>
-
-<div class="race-grid">
-
-<div class="race-box">
-
-<h3>R</h3>
-
-<h4>Rescue</h4>
-
-<p>
-
-Help anyone in immediate danger if it is safe.
-
-</p>
-
-</div>
-
-<div class="race-box">
-
-<h3>A</h3>
-
-<h4>Alarm</h4>
-
-<p>
-
-Activate the nearest fire alarm and notify authorities.
-
-</p>
+    </main>
 
 </div>
 
-<div class="race-box">
+<!-- MOBILE SIDEBAR -->
 
-<h3>C</h3>
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-<h4>Confine</h4>
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
-<p>
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
 
-Close doors to slow the spread of smoke and flames.
-
-</p>
-
-</div>
-
-<div class="race-box">
-
-<h3>E</h3>
-
-<h4>Evacuate</h4>
-
-<p>
-
-Leave immediately using the nearest safe exit.
-
-</p>
-
-</div>
-
-</div>
-
-</section>
-
-<h2>
-
-🔥 Before a Fire
-
-</h2>
-
-<ul>
-
-<li>Know the nearest emergency exits.</li>
-
-<li>Locate fire extinguishers.</li>
-
-<li>Avoid overloading electrical outlets.</li>
-
-<li>Report damaged electrical equipment.</li>
-
-<li>Participate in fire drills seriously.</li>
-
-</ul>
-
-</section>
-
-<section class="guide-card" id="duringFire">
-
-<h2>
-
-🚨 During a Fire
-
-</h2>
-
-<ul>
-
-<li>Stay calm.</li>
-
-<li>Activate the nearest fire alarm.</li>
-
-<li>Leave immediately using the nearest exit.</li>
-
-<li>Never use elevators.</li>
-
-<li>Stay low if smoke is present.</li>
-
-<li>Proceed directly to the assembly area.</li>
-
-</ul>
-
-</section>
-
-<section class="guide-card" id="afterFire">
-
-<h2>
-
-✅ After a Fire
-
-</h2>
-
-<ul>
-
-<li>Wait for official clearance.</li>
-
-<li>Do not re-enter the building.</li>
-
-<li>Report missing classmates immediately.</li>
-
-<li>Seek medical attention if needed.</li>
-
-</ul>
-
-</section>
-
-</main>
-
-</div>
-
-<script type="module">
-
-import { loadStudentSidebar }
-
-from "./js/components/studentSidebar.js";
-
-loadStudentSidebar("guides");
-
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
 
-<script type="module" src="js/pages/fire-guide.js"></script>
-
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

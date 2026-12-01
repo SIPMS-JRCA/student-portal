@@ -1,151 +1,201 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+    <title>Drill Schedules | SIPMS</title>
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>Drill Schedule | SIPMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/drills-modern.css">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/dashboard-v2.css">
-<link rel="stylesheet" href="css/drills.css">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-<div class="topbar-left">
+    <!-- SIDEBAR -->
 
-<button id="menuBtn" class="icon-btn">
+    <aside class="sidebar" id="sidebar">
 
-<i class="fa-solid fa-bars"></i>
+        <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-</button>
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
+            </div>
+        </div>
 
-<div class="brand">
+        <div class="nav-label">MAIN MENU</div>
 
-<img src="images/JRCA LOGO.jpg"
-class="brand-logo">
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-<div class="brand-text">
+            <a href="guides.html" class="nav-link">
+                <span>▤</span> Safety Guides
+            </a>
 
-<h2 class="desktop-title">
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
 
-JESUS REIGNS CHRISTIAN ACADEMY
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
 
-</h2>
+            <a href="drills.html" class="nav-link active">
+                <span>◷</span> Drill Schedules
+            </a>
 
-<h2 class="mobile-title">
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
 
-JRCA
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
 
-</h2>
+    </aside>
 
-<span class="desktop-subtitle">
+    <!-- MAIN CONTENT -->
 
-Safety Information and Preparedness Management System
+    <main class="main-content">
 
-</span>
+        <header class="topbar">
 
-<span class="mobile-subtitle">
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
 
-SIPMS
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
+                </span>
 
-</span>
+                <h1>Drill Schedules</h1>
+            </div>
+
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+
+        <section class="guides-welcome">
+
+            <div>
+                <span class="eyebrow">SCHOOL EMERGENCY PREPAREDNESS</span>
+
+                <h2>Practice today. Be prepared tomorrow.</h2>
+
+                <p>
+                    Stay informed about upcoming school emergency drills.
+                    Review the schedules, locations, and drill types
+                    to help you prepare and participate responsibly.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+        </section>
+
+        <!-- DRILL SCHEDULES -->
+
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Scheduled Emergency Drills</h2>
+                    <p>
+                        View the emergency drills organized by the school,
+                        including their dates, times, and locations.
+                    </p>
+                </div>
+            </div>
+
+            <div id="drillList" class="drill-grid" aria-live="polite">
+
+                <div class="drill-loading">
+                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <p>Loading drill schedules...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
+
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
+
+    </main>
 
 </div>
 
-</div>
+<!-- MOBILE SIDEBAR -->
 
-</div>
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-<div class="topbar-right">
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
-<button
-id="notificationBell"
-class="icon-btn">
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
 
-<i class="fa-solid fa-bell"></i>
-
-<span id="notificationCount">
-
-0
-
-</span>
-
-</button>
-
-</div>
-
-</header>
-
-<div id="notificationPanel" class="notification-panel">
-
-    <h3>Notifications</h3>
-
-    <div id="notificationList">
-
-        No notifications.
-
-    </div>
-
-</div>
-
-<div class="dashboard">
-
-<aside class="sidebar"></aside>
-
-<main class="content">
-
-<section class="page-header">
-
-<h1>
-
-Drill Schedule
-
-</h1>
-
-<p>
-
-View upcoming emergency drills organized by the school.
-
-</p>
-
-</section>
-
-<div id="drillList">
-
-Loading...
-
-</div>
-
-</main>
-
-</div>
-
-<script type="module">
-
-import { loadStudentSidebar }
-from "./js/components/studentSidebar.js";
-
-loadStudentSidebar("drills");
-
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
+
+<!-- FIREBASE DRILL SCHEDULES -->
 
 <script type="module" src="js/pages/drills.js"></script>
 
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

@@ -1,0 +1,290 @@
+
+/* =====================================
+   BUILDING EVACUATION GUIDE
+   SIPMS MODERN DESIGN
+===================================== */
+
+.building-welcome {
+    margin-bottom: 28px;
+}
+
+.building-welcome-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.building-guide-section {
+    margin-bottom: 28px;
+}
+
+.building-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.building-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 19px;
+}
+
+.building-section-heading h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.building-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* CARDS */
+
+.building-card {
+    min-width: 0;
+    padding: 23px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+/* FLOOR SELECTOR */
+
+.floor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.floor-card label {
+    color: #172554;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.floor-select {
+    width: 100%;
+    max-width: 360px;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.floor-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* MAP LAYOUT */
+
+.building-map-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, 0.8fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.map-heading-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.map-card {
+    overflow: hidden;
+}
+
+.map-viewer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.evacuation-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 750px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.map-information {
+    padding-top: 18px;
+}
+
+.map-information h3 {
+    margin: 0 0 7px;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.map-information p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* MAP LEGEND */
+
+.legend-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #2563eb;
+}
+
+.legend-heading i {
+    font-size: 18px;
+}
+
+.legend-heading h3 {
+    margin: 0;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.legend-grid {
+    display: grid;
+    gap: 16px;
+}
+
+.legend-grid div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.legend-grid div span {
+    width: 25px;
+    flex-shrink: 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* PROCEDURES */
+
+.building-procedure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.procedure-card {
+    min-width: 0;
+}
+
+.procedure-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    font-size: 18px;
+}
+
+.before-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.during-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.after-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.procedure-card h3 {
+    margin: 0 0 12px;
+    color: #172554;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.procedure-card ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.procedure-card li {
+    padding-left: 4px;
+    margin: 9px 0;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.procedure-card li::marker {
+    color: #2563eb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .building-map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .building-procedure-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .building-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .building-card {
+        padding: 18px;
+    }
+
+    .map-viewer {
+        min-height: 180px;
+        padding: 8px;
+    }
+
+    .legend-grid {
+        gap: 13px;
+    }
+
+    .procedure-card li {
+        font-size: 12px;
+    }
+}

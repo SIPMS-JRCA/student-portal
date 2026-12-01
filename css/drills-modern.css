@@ -1,0 +1,150 @@
+
+/* =====================================
+   DRILL SCHEDULES
+   Matches Safety Guides design
+===================================== */
+
+.drill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* DRILL CARD */
+
+.drill-card {
+    min-width: 0;
+    padding: 23px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.drill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+/* CARD HEADER */
+
+.drill-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.drill-title {
+    color: #172554;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.drill-type {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* DRILL DETAILS */
+
+.drill-location,
+.drill-date,
+.drill-time {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    margin-top: 14px;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.drill-location i,
+.drill-date i,
+.drill-time i {
+    width: 16px;
+    margin-top: 3px;
+
+    color: #2563eb;
+    text-align: center;
+}
+
+/* LOADING AND EMPTY STATES */
+
+.drill-loading,
+.empty-drills {
+    grid-column: 1 / -1;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+}
+
+.drill-loading i,
+.empty-drills > i {
+    margin-bottom: 14px;
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.drill-loading p,
+.empty-drills p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.empty-drills h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: 19px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .drill-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .drill-card {
+        padding: 18px;
+    }
+
+    .drill-title {
+        font-size: 16px;
+    }
+
+    .drill-header {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,210 @@
+
+/* =====================================
+   EARTHQUAKE SAFETY GUIDE
+   SIPMS MODERN DESIGN
+===================================== */
+
+.earthquake-welcome {
+    margin-bottom: 28px;
+}
+
+.earthquake-welcome-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+/* SECTION LAYOUT */
+
+.earthquake-guide-section {
+    margin-bottom: 28px;
+}
+
+.earthquake-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.earthquake-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+
+    border-radius: 12px;
+    background: #ede9fe;
+    color: #7c3aed;
+    font-size: 19px;
+}
+
+.earthquake-section-heading h2 {
+    margin: 0 0 5px;
+    color: #172554;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.earthquake-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* OVERVIEW */
+
+.earthquake-overview-card,
+.earthquake-instruction-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.earthquake-overview-card p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* DUCK COVER HOLD */
+
+.duck-heading-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.duck-cover-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.duck-cover-card {
+    min-width: 0;
+    padding: 22px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.duck-cover-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.duck-cover-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.duck-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.cover-icon {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.hold-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.duck-cover-card h3 {
+    margin: 0 0 9px;
+    color: #172554;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.duck-cover-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* BEFORE, DURING, AFTER */
+
+.before-earthquake-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.during-earthquake-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.after-earthquake-icon {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+.earthquake-instruction-card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.earthquake-instruction-card li {
+    padding-left: 5px;
+    margin: 10px 0;
+
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.earthquake-instruction-card li::marker {
+    color: #7c3aed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .duck-cover-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .earthquake-section-heading h2 {
+        font-size: 17px;
+    }
+
+    .earthquake-overview-card,
+    .earthquake-instruction-card {
+        padding: 18px;
+    }
+
+    .duck-cover-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .duck-cover-card {
+        padding: 18px;
+    }
+
+    .earthquake-instruction-card li {
+        font-size: 12px;
+    }
+}

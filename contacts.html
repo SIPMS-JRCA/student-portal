@@ -1,332 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Emergency Contacts | SIPMS</title>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/contacts-modern.css">
 
-    <link rel="stylesheet" href="css/dashboard-v2.css">
-
-    <link rel="stylesheet" href="css/contacts.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
+            </div>
+        </div>
 
-            <div class="brand-text">
+        <div class="nav-label">MAIN MENU</div>
 
-                <h2 class="desktop-title">
-                    JESUS REIGNS CHRISTIAN ACADEMY
-                </h2>
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-                <h2 class="mobile-title">
-                    JRCA
-                </h2>
+            <a href="guides.html" class="nav-link">
+                <span>▤</span> Safety Guides
+            </a>
 
-                <span class="desktop-subtitle">
-                    Safety Information and Preparedness Management System
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
+
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
+
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
+
+            <a href="contacts.html" class="nav-link active">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
                 </span>
 
-                <span class="mobile-subtitle">
-                    SIPMS
-                </span>
+                <h1>Emergency Contacts</h1>
+            </div>
+
+            <a
+                href="announcements.html"
+                class="notification-link"
+                aria-label="View announcements">
+                ♢
+            </a>
+
+        </header>
+
+        <!-- INTRODUCTION -->
+
+        <section class="guides-welcome">
+
+            <div>
+                <span class="eyebrow">EMERGENCY ASSISTANCE</span>
+
+                <h2>Know who to contact. Stay safe.</h2>
+
+                <p>
+                    Find important school locations and emergency
+                    hotline numbers. During emergencies, remain calm
+                    and immediately notify the nearest teacher
+                    or school personnel.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+
+        </section>
+
+        <!-- SCHOOL CONTACTS -->
+
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>School Assistance</h2>
+                    <p>
+                        Important school offices and personnel
+                        who can assist during emergencies.
+                    </p>
+                </div>
+            </div>
+
+            <div class="school-contacts-grid">
+
+                <article class="contact-card clinic">
+
+                    <div class="contact-icon clinic-icon">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+
+                    <h3>School Clinic</h3>
+
+                    <span class="contact-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Annex Building
+                    </span>
+
+                    <p>
+                        Students who require first aid or medical
+                        assistance should immediately proceed to
+                        the school clinic or inform their teacher.
+                    </p>
+
+                </article>
+
+                <article class="contact-card principal">
+
+                    <div class="contact-icon principal-icon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+
+                    <h3>Principal's Office</h3>
+
+                    <span class="contact-location">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Location to be updated
+                    </span>
+
+                    <p>
+                        For school emergencies, official concerns,
+                        and administrative matters.
+                    </p>
+
+                </article>
 
             </div>
 
-        </div>
+        </section>
 
-    </div>
+        <!-- SCHOOL BUILDINGS -->
 
-    <div class="topbar-right">
+        <section class="guides-section">
 
-        <button id="notificationBell" class="icon-btn">
+            <div class="section-heading">
+                <div>
+                    <h2>School Building Locations</h2>
+                    <p>
+                        Familiarize yourself with the locations
+                        of the school's buildings.
+                    </p>
+                </div>
+            </div>
 
-            <i class="fa-solid fa-bell"></i>
+            <div class="locations-grid">
 
-            <span id="notificationCount">0</span>
+                <article class="location-card">
 
-        </button>
+                    <div class="location-image">
+                        <img
+                            src="images/main-building.jpg"
+                            alt="JRCA Main Building">
+                    </div>
 
-    </div>
+                    <div class="location-info">
 
-</header>
+                        <div class="location-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
 
-<div id="notificationPanel" class="notification-panel">
+                        <h3>Main Building</h3>
 
-    <h3>Notifications</h3>
+                        <p>811 Julio Nakpil Street</p>
+                        <p>Corner Hidalgo Lim Street</p>
+                        <p>Malate, Manila</p>
 
-    <div id="notificationList">
+                    </div>
 
-        No notifications.
+                </article>
 
-    </div>
+                <article class="location-card">
 
-</div>
+                    <div class="location-image">
+                        <img
+                            src="images/annex-building.jpg"
+                            alt="JRCA Annex Building">
+                    </div>
 
-<div class="dashboard">
+                    <div class="location-info">
 
-    <aside class="sidebar"></aside>
+                        <div class="location-icon annex-location-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
 
-    <main class="content">
+                        <h3>Annex Building</h3>
 
-    <section class="page-header">
+                        <p>751 Julio Nakpil Street</p>
+                        <p>Corner Hidalgo Lim Street</p>
+                        <p>Malate, Manila</p>
 
-        <h1>
-            🚨 Emergency Contacts
-        </h1>
+                    </div>
 
-        <p>
-            For emergencies, remain calm and immediately notify the nearest
-            teacher or school personnel.
-        </p>
-
-    </section>
-
-    <div class="contacts-grid">
-
-        <div class="contact-card clinic">
-
-            <i class="fa-solid fa-kit-medical"></i>
-
-            <h2>School Clinic</h2>
-
-            <p class="location">
-
-                📍 Annex Building
-
-            </p>
-
-            <p>
-
-                Students who require first aid or medical assistance should
-                immediately proceed to the school clinic or inform their teacher.
-
-            </p>
-
-        </div>
-
-        <div class="contact-card principal">
-
-            <i class="fa-solid fa-user-tie"></i>
-
-            <h2>Principal's Office</h2>
-
-            <p class="location">
-
-                📍 Location: To be updated
-
-            </p>
-
-            <p>
-
-                For school emergencies, official concerns, and administrative
-                matters.
-
-            </p>
-
-        </div>
-
-    </div>
-
-    <section class="locations-grid">
-
-        <!-- Main Building -->
-
-        <div class="location-card">
-
-            <div class="location-info">
-
-                <i class="fa-solid fa-building location-icon"></i>
-
-                <h3>Main Building</h3>
-
-                <p>811 Julio Nakpil Street</p>
-                <p>corner Hidalgo Lim Street</p>
-                <p>Malate, Manila</p>
+                </article>
 
             </div>
 
-            <div class="location-image">
+        </section>
 
-                <img src="images/main-building.jpg"
-                    alt="Main Building">
+        <!-- NATIONAL HOTLINES -->
+
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>National Emergency Hotlines</h2>
+                    <p>
+                        Contact the appropriate emergency service
+                        when immediate assistance is needed.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hotlines-grid">
+
+                <article class="hotline-card hotline-emergency">
+
+                    <div class="hotline-icon">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div class="hotline-details">
+                        <h3>National Emergency Hotline</h3>
+                        <p>For life-threatening emergencies</p>
+                    </div>
+
+                    <a href="tel:911" class="hotline-number">
+                        911
+                    </a>
+
+                </article>
+
+                <article class="hotline-card">
+
+                    <div class="hotline-icon fire-icon">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+
+                    <div class="hotline-details">
+                        <h3>Bureau of Fire Protection</h3>
+                        <p>Fire emergencies</p>
+                    </div>
+
+                    <a href="tel:911" class="hotline-number">
+                        911
+                    </a>
+
+                </article>
+
+                <article class="hotline-card">
+
+                    <div class="hotline-icon police-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div class="hotline-details">
+                        <h3>Philippine National Police</h3>
+                        <p>Police assistance</p>
+                    </div>
+
+                    <a href="tel:911" class="hotline-number">
+                        911
+                    </a>
+
+                </article>
+
+                <article class="hotline-card">
+
+                    <div class="hotline-icon redcross-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+
+                    <div class="hotline-details">
+                        <h3>Philippine Red Cross</h3>
+                        <p>Medical and humanitarian assistance</p>
+                    </div>
+
+                    <a href="tel:143" class="hotline-number">
+                        143
+                    </a>
+
+                </article>
 
             </div>
 
-        </div>
+        </section>
 
-        <!-- Annex Building -->
+        <!-- EMERGENCY REMINDER -->
 
-        <div class="location-card">
+        <section class="emergency-reminder">
 
-            <div class="location-info">
-
-                <i class="fa-solid fa-building location-icon"></i>
-
-                <h3>Annex Building</h3>
-
-                <p>751 Julio Nakpil Street</p>
-                <p>corner Hidalgo Lim Street</p>
-                <p>Malate, Manila</p>
-
-            </div>
-
-            <div class="location-image">
-
-                <img src="images/annex-building.jpg"
-                    alt="Annex Building">
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="campus-section">
-
-        <h2>
-
-            <i class="fa-solid fa-phone"></i>
-
-            National Emergency Hotlines
-
-        </h2>
-
-        <div class="hotlines-list">
-
-            <div class="contact-card emergency">
-
+            <div class="reminder-heading">
                 <i class="fa-solid fa-triangle-exclamation"></i>
-
-                <div>
-
-                    <h3>National Emergency Hotline</h3>
-
-                    <p>For life-threatening emergencies</p>
-
-                </div>
-
-                <h1>911</h1>
-
+                <h2>Emergency Reminder</h2>
             </div>
 
-            <div class="contact-card">
+            <ul>
+                <li>Remain calm during emergencies.</li>
+                <li>Follow your teacher's instructions.</li>
+                <li>Proceed to the designated evacuation area.</li>
+                <li>Do not spread false information.</li>
+                <li>Call emergency services only when necessary.</li>
+            </ul>
 
-                <i class="fa-solid fa-fire"></i>
+        </section>
 
-                <div>
+        <!-- FOOTER -->
 
-                    <h3>Bureau of Fire Protection</h3>
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
 
-                    <p>Fire emergencies</p>
-
-                </div>
-
-                <h1>911</h1>
-
-            </div>
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-shield-halved"></i>
-
-                <div>
-
-                    <h3>Philippine National Police</h3>
-
-                    <p>Police assistance</p>
-
-                </div>
-
-                <h1>911</h1>
-
-            </div>
-
-            <div class="contact-card">
-
-                <i class="fa-solid fa-heart-pulse"></i>
-
-                <div>
-
-                    <h3>Philippine Red Cross</h3>
-
-                    <p>Medical emergencies</p>
-
-                </div>
-
-                <h1>143</h1>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <div class="reminder-card">
-
-        <h2>
-
-            ⚠ Emergency Reminder
-
-        </h2>
-
-        <ul>
-
-            <li>Remain calm during emergencies.</li>
-
-            <li>Follow your teacher's instructions.</li>
-
-            <li>Proceed to the designated evacuation area.</li>
-
-            <li>Do not spread false information.</li>
-
-            <li>Call emergency services only when necessary.</li>
-
-        </ul>
-
-    </div>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
     </main>
 
 </div>
 
-<script type="module">
+<!-- MOBILE SIDEBAR -->
 
-import { loadStudentSidebar }
-from "./js/components/studentSidebar.js";
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
 
-loadStudentSidebar("contacts");
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
 
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
 </script>
 
-<script type="module" src="js/pages/contacts.js"></script>
-
-<script type="module" src="js/components/notifications.js"></script>
-
 </body>
-
 </html>

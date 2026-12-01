@@ -1,0 +1,229 @@
+
+/* =====================================
+   ANNOUNCEMENTS PAGE
+   Matches Safety Guides design
+===================================== */
+
+/* SEARCH */
+
+.announcement-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 500px;
+
+    margin-bottom: 25px;
+    padding: 0 16px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    transition: 0.2s ease;
+}
+
+.announcement-search:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.announcement-search i {
+    color: #94a3b8;
+}
+
+.announcement-search input {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* ANNOUNCEMENT GRID */
+
+.announcement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+/* ANNOUNCEMENT CARD */
+
+.announcement-card {
+    min-width: 0;
+    padding: 23px;
+
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #2563eb;
+    border-radius: 14px;
+
+    transition: 0.2s ease;
+}
+
+.announcement-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.announcement-card.important {
+    border-left-color: #f59e0b;
+}
+
+.announcement-card.emergency {
+    border-left-color: #dc2626;
+}
+
+/* CARD HEADER */
+
+.announcement-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 17px;
+}
+
+.priority-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 11px;
+
+    color: #ffffff;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.announcement-date {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.announcement-date i {
+    margin-right: 5px;
+}
+
+/* CARD CONTENT */
+
+.announcement-card h2 {
+    margin: 0 0 12px;
+
+    color: #172554;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.announcement-card p {
+    margin: 0;
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* CARD FOOTER */
+
+.announcement-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 15px;
+
+    border-top: 1px solid #f1f5f9;
+
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.announcement-footer i {
+    margin-right: 5px;
+}
+
+.announcement-footer strong {
+    color: #475569;
+}
+
+/* LOADING AND EMPTY STATES */
+
+.announcement-loading,
+.empty-state {
+    grid-column: 1 / -1;
+
+    padding: 45px 25px;
+
+    text-align: center;
+
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+}
+
+.announcement-loading i,
+.empty-state > i {
+    margin-bottom: 14px;
+    color: #2563eb;
+    font-size: 32px;
+}
+
+.announcement-loading p,
+.empty-state p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.empty-state h2 {
+    margin: 0 0 10px;
+    color: #172554;
+    font-size: 19px;
+}
+
+.empty-state p {
+    max-width: 450px;
+    margin: auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .announcement-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .announcement-card {
+        padding: 18px;
+    }
+
+    .announcement-card h2 {
+        font-size: 16px;
+    }
+
+    .announcement-footer {
+        flex-direction: column;
+    }
+}

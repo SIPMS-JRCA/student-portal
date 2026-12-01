@@ -1,244 +1,288 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Guide | SIPMS</title>
 
-<title>Building Guide | SIPMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
-<link rel="stylesheet" href="css/dashboard-v2.css">
-<link rel="stylesheet" href="css/guide-details.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/guides-modern.css">
+    <link rel="stylesheet" href="css/guide-details-modern.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-<div class="topbar-left">
+    <aside class="sidebar" id="sidebar">
 
-<button id="menuBtn" class="icon-btn">
-<i class="fa-solid fa-bars"></i>
-</button>
+        <div class="brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-<div class="brand">
+            <div>
+                <strong>JRCA</strong>
+                <span>SIPMS</span>
+            </div>
+        </div>
 
-<img src="images/JRCA LOGO.jpg" class="brand-logo">
+        <div class="nav-label">MAIN MENU</div>
 
-<div class="brand-text">
+        <nav>
+            <a href="dashboard.html" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
 
-<h2 class="desktop-title">
-JESUS REIGNS CHRISTIAN ACADEMY
-</h2>
+            <a href="guides.html" class="nav-link active">
+                <span>▤</span> Safety Guides
+            </a>
 
-<h2 class="mobile-title">
-JRCA
-</h2>
+            <a href="incidentReports.html" class="nav-link">
+                <span>⚑</span> Incident Reports
+            </a>
 
-<span class="desktop-subtitle">
-Safety Information and Preparedness Management System
-</span>
+            <a href="announcements.html" class="nav-link">
+                <span>▣</span> Announcements & Alerts
+            </a>
 
-<span class="mobile-subtitle">
-SIPMS
-</span>
+            <a href="drills.html" class="nav-link">
+                <span>◷</span> Drill Schedules
+            </a>
+
+            <a href="contacts.html" class="nav-link">
+                <span>☎</span> Emergency Contacts
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <strong>Stay Prepared</strong>
+                <p>Know the procedures. Stay alert. Keep safe.</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div>
+                <span class="eyebrow">SAFETY INFORMATION & PREPAREDNESS</span>
+                <h1 id="guideTitle">Building Guide</h1>
+            </div>
+
+            <a href="announcements.html"
+               class="notification-link"
+               aria-label="View announcements">
+                ♢
+            </a>
+
+        </header>
+
+        <section class="guides-welcome building-welcome">
+
+            <div>
+                <span class="eyebrow">BUILDING EVACUATION GUIDE</span>
+
+                <h2 id="guideHeading">Know Your Evacuation Routes</h2>
+
+                <p id="guideDescription">
+                    View the floor evacuation maps and learn the proper
+                    procedures to follow before, during, and after an emergency.
+                </p>
+            </div>
+
+            <div class="guides-welcome-icon building-welcome-icon">
+                <i class="fa-solid fa-building-shield"></i>
+            </div>
+
+        </section>
+
+        <section class="building-guide-section">
+
+            <div class="building-section-heading">
+                <div class="building-section-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <h2>Select a Floor</h2>
+                    <p>Choose a floor to view its corresponding evacuation map.</p>
+                </div>
+            </div>
+
+            <div class="building-card floor-card">
+
+                <label for="floorSelect">Floor Level</label>
+
+                <select id="floorSelect" class="floor-select">
+                    <option value="1">Ground Floor</option>
+                    <option value="2">2nd Floor</option>
+                    <option value="3">3rd Floor</option>
+                    <option value="4">4th Floor</option>
+                    <option value="5">5th Floor</option>
+                    <option value="6">6th Floor</option>
+                    <option value="7">7th Floor</option>
+                </select>
+
+            </div>
+
+        </section>
+
+        <section class="building-guide-section">
+
+            <div class="building-section-heading">
+                <div class="building-section-icon map-heading-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+
+                <div>
+                    <h2>Evacuation Map</h2>
+                    <p>Study the marked exits, emergency equipment, and evacuation routes.</p>
+                </div>
+            </div>
+
+            <div class="building-map-layout">
+
+                <div class="building-card map-card">
+
+                    <div class="map-viewer">
+                        <img
+                            id="evacuationMap"
+                            class="evacuation-map"
+                            src="images/maps/placeholder.png"
+                            alt="Building evacuation map">
+                    </div>
+
+                    <div class="map-information">
+                        <h3 id="mapLocation">
+                            Main Building • Ground Floor
+                        </h3>
+
+                        <p id="mapStatus">
+                            Loading evacuation map...
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="building-card legend-card">
+
+                    <div class="legend-heading">
+                        <i class="fa-solid fa-map"></i>
+                        <h3>Map Legend</h3>
+                    </div>
+
+                    <div class="legend-grid">
+                        <div><span>🟩</span> Emergency Exit</div>
+                        <div><span>🧯</span> Fire Extinguisher</div>
+                        <div><span>🚑</span> First Aid Station</div>
+                        <div><span>🚨</span> Fire Alarm</div>
+                        <div><span>⬇</span> Staircase</div>
+                        <div><span>📍</span> Assembly Area</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="building-guide-section">
+
+            <div class="building-section-heading">
+                <div class="building-section-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <h2>Emergency Procedures</h2>
+                    <p>Follow these safety reminders when an emergency occurs.</p>
+                </div>
+            </div>
+
+            <div class="building-procedure-grid">
+
+                <div class="building-card procedure-card">
+                    <div class="procedure-heading before-icon">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+                    <h3>Before</h3>
+                    <ul id="beforeList"></ul>
+                </div>
+
+                <div class="building-card procedure-card">
+                    <div class="procedure-heading during-icon">
+                        <i class="fa-solid fa-person-running"></i>
+                    </div>
+                    <h3>During</h3>
+                    <ul id="duringList"></ul>
+                </div>
+
+                <div class="building-card procedure-card">
+                    <div class="procedure-heading after-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </div>
+                    <h3>After</h3>
+                    <ul id="afterList"></ul>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Safety Information & Preparedness Management System</p>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
+
+    </main>
 
 </div>
-
-</div>
-
-</div>
-
-<div class="topbar-right">
-
-<button id="notificationBell" class="icon-btn">
-<i class="fa-solid fa-bell"></i>
-<span id="notificationCount">0</span>
-</button>
-
-</div>
-
-</header>
-
-<div id="notificationPanel" class="notification-panel">
-
-<h3>Notifications</h3>
-
-<div id="notificationList">
-
-No notifications.
-
-</div>
-
-</div>
-
-<div class="dashboard">
-
-<aside class="sidebar"></aside>
-
-<main class="content">
-
-<section class="page-header">
-
-<h1 id="guideTitle">
-🏢 Building Guide
-</h1>
-
-<p id="guideDescription">
-View evacuation maps and emergency information.
-</p>
-
-</section>
-
-<div class="card">
-
-<h2>
-
-<i class="fa-solid fa-layer-group"></i>
-
-Select Floor
-
-</h2>
-
-<br>
-
-<select id="floorSelect" class="floor-select">
-
-<option value="1">Ground Floor</option>
-<option value="2">2nd Floor</option>
-<option value="3">3rd Floor</option>
-<option value="4">4th Floor</option>
-<option value="5">5th Floor</option>
-<option value="6">6th Floor</option>
-<option value="7">7th Floor</option>
-
-</select>
-
-</div>
-
-<div class="map-layout">
-
-<div class="card map-card">
-
-<h2>
-
-<i class="fa-solid fa-map-location-dot"></i>
-
-Evacuation Map
-
-</h2>
-
-<div class="map-viewer">
-
-<img
-
-id="evacuationMap"
-
-class="evacuation-map"
-
-src="images/maps/placeholder.png"
-
-alt="Evacuation Map">
-
-</div>
-
-<h3 id="mapLocation">
-
-Main Building • Ground Floor
-
-</h3>
-
-<p id="mapStatus">
-
-Loading evacuation map...
-
-</p>
-
-</div>
-
-<div class="card legend-card">
-
-<h2>
-
-🗺 Map Legend
-
-</h2>
-
-<div class="legend-grid">
-
-<div>🟩 Emergency Exit</div>
-
-<div>🧯 Fire Extinguisher</div>
-
-<div>🚑 First Aid Station</div>
-
-<div>🚨 Fire Alarm</div>
-
-<div>⬇ Staircase</div>
-
-<div>📍 Assembly Area</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<div class="tips-grid">
-
-    <div class="card">
-
-        <h2>Before</h2>
-
-        <ul id="beforeList"></ul>
-
-    </div>
-
-    <div class="card">
-
-        <h2>During</h2>
-
-        <ul id="duringList"></ul>
-
-    </div>
-
-    <div class="card">
-
-        <h2>After</h2>
-
-        <ul id="afterList"></ul>
-
-    </div>
-
-</div>
-
-</main>
-
-</div>
-
-<script type="module">
-
-import { loadStudentSidebar }
-
-from "./js/components/studentSidebar.js";
-
-loadStudentSidebar("guides");
-
-</script>
 
 <script type="module" src="js/pages/guide-details.js"></script>
 
-<script type="module" src="js/components/notifications.js"></script>
+<script>
+    const sidebar = document.getElementById("sidebar");
+    const menuToggle = document.getElementById("menuToggle");
+
+    menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            sidebar.classList.contains("active")
+        );
+    });
+
+    document.addEventListener("click", (event) => {
+        if (
+            window.innerWidth <= 900 &&
+            sidebar.classList.contains("active") &&
+            !sidebar.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            sidebar.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+</script>
 
 </body>
-
 </html>
