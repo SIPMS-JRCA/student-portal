@@ -1,210 +1,62 @@
-import { auth, db } from "../firebase.js";
+import { submitIncidentReport } from "../services/incidentReportService.js";
 
-import {
+const form = document.getElementById("incidentForm");
+const submitButton = document.getElementById("submitReport");
 
-    onAuthStateChanged
-
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
-
-import {
-
-    getDoc,
-    doc
-
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-import {
-
-    submitIncidentReport,
-    getStudentReports
-
-}
-from "../services/incidentReportService.js";
-
-// =====================================
-
-const form=document.getElementById("incidentForm");
-
-const reportList=document.getElementById("reportList");
-
-// =====================================
-
-let currentUser=null;
-
-let userData=null;
-
-// =====================================
-
-onAuthStateChanged(auth,async(user)=>{
-
-    if(!user){
-
-        location.href="login.html";
-
-        return;
-
-    }
-
-    currentUser=user;
-
-    const snap=
-
-    await getDoc(doc(db,"users",user.uid));
-
-    userData=snap.data();
-
-    loadReports();
-
-});
-
-// =====================================
-
-form.addEventListener("submit",async(e)=>{
-
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    await submitIncidentReport({
+    const username = document
+        .getElementById("studentName")
+        .value.trim();
 
-        uid:currentUser.uid,
+    const incidentType = document
+        .getElementById("incidentType")
+        .value;
 
-        username: [
-            userData.firstName,
-            userData.middleName,
-            userData.lastName
-        ].filter(Boolean).join(" "),
+    const location = document
+        .getElementById("location")
+        .value.trim();
 
-        email:currentUser.email,
+    const description = document
+        .getElementById("description")
+        .value.trim();
 
-        incidentType:
-
-        document.getElementById("incidentType").value,
-
-        location:
-
-        document.getElementById("location").value,
-
-        description:
-
-        document.getElementById("description").value
-
-    });
-
-    alert("Incident report submitted.");
-
-    form.reset();
-
-    loadReports();
-
-});
-
-// =====================================
-
-async function loadReports(){
-
-    const reports=
-
-    await getStudentReports(currentUser.uid);
-
-    if(reports.length===0){
-
-        reportList.innerHTML=`
-
-        <div class="empty-state">
-
-            <i class="fa-solid fa-file-circle-exclamation"></i>
-
-            <h2>
-
-                No Reports Yet
-
-            </h2>
-
-            <p>
-
-                Your submitted incident reports will appear here.
-
-            </p>
-
-        </div>
-
-        `;
-
+    if (!username || !incidentType || !location || !description) {
+        alert("Please complete all required fields.");
         return;
-
     }
 
-    reportList.innerHTML="";
+    if (username.length > 100) {
+        alert("Your name must not exceed 100 characters.");
+        return;
+    }
 
-    reports.forEach(report=>{
+    submitButton.disabled = true;
+    submitButton.innerHTML = "Submitting...";
 
-        let statusClass="pending";
+    try {
+        await submitIncidentReport({
+            username,
+            incidentType,
+            location,
+            description
+        });
 
-        if(report.status==="Investigating"){
+        alert("Your incident report has been submitted successfully.");
 
-            statusClass="investigating";
+        form.reset();
 
-        }
+    } catch (error) {
+        console.error("Incident report submission failed:", error);
 
-        else if(report.status==="Resolved"){
+        alert(
+            "Unable to submit your report. Please try again later."
+        );
 
-            statusClass="resolved";
-
-        }
-
-        const date=
-
-        report.createdAt
-
-        ?
-
-        report.createdAt.toDate().toLocaleString()
-
-        :
-
-        "";
-
-        reportList.innerHTML+=`
-
-        <div class="report-item">
-
-            <div class="report-top">
-
-                <div class="report-title">
-
-                    ${report.incidentType}
-
-                </div>
-
-                <div class="report-date">
-
-                    ${date}
-
-                </div>
-
-            </div>
-
-            <div class="report-location">
-
-                📍 ${report.location}
-
-            </div>
-
-            <div class="report-description">
-
-                ${report.description}
-
-            </div>
-
-            <span class="status ${statusClass}">
-
-                ${report.status}
-
-            </span>
-
-        </div>
-
-        `;
-
-    });
-
-}
+    } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Submit Report';
+    }
+});

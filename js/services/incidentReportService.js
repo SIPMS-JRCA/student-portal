@@ -11,124 +11,65 @@ import {
     updateDoc,
     deleteDoc,
     doc
-}
-from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
-// ======================================
-// Collection
-// ======================================
+const reportsRef = collection(db, "incidentReports");
 
-const reportsRef =
-collection(db,"incidentReports");
-
-// ======================================
-// Submit Report
-// ======================================
-
-export async function submitIncidentReport(report){
-
-    await addDoc(
-
-        reportsRef,
-
-        {
-
-            ...report,
-
-            status:"Pending",
-
-            createdAt:serverTimestamp()
-
-        }
-
-    );
-
+// Submit a report without requiring a student account.
+export async function submitIncidentReport(report) {
+    await addDoc(reportsRef, {
+        username: report.username.trim(),
+        incidentType: report.incidentType,
+        location: report.location.trim(),
+        description: report.description.trim(),
+        status: "Pending",
+        createdAt: serverTimestamp()
+    });
 }
 
-// ======================================
-// Student Reports
-// ======================================
-
-export async function getStudentReports(uid){
-
-    const q=query(
-
+// Retrieve reports belonging to a specific UID.
+// Retained for compatibility with any older code.
+export async function getStudentReports(uid) {
+    const q = query(
         reportsRef,
-
-        where("uid","==",uid),
-
-        orderBy("createdAt","desc")
-
+        where("uid", "==", uid),
+        orderBy("createdAt", "desc")
     );
 
-    const snapshot=await getDocs(q);
+    const snapshot = await getDocs(q);
 
-    return snapshot.docs.map(doc=>({
-
-        id:doc.id,
-
-        ...doc.data()
-
+    return snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
     }));
-
 }
 
-// ======================================
-// ALL REPORTS (ADMIN)
-// ======================================
-
-export async function getAllReports(){
-
-    const q=query(
-
+// Retrieve all reports for administrators.
+export async function getAllReports() {
+    const q = query(
         reportsRef,
-
-        orderBy("createdAt","desc")
-
+        orderBy("createdAt", "desc")
     );
 
-    const snapshot=await getDocs(q);
+    const snapshot = await getDocs(q);
 
-    return snapshot.docs.map(doc=>({
-
-        id:doc.id,
-
-        ...doc.data()
-
+    return snapshot.docs.map(item => ({
+        id: item.id,
+        ...item.data()
     }));
-
 }
 
-// ======================================
-// UPDATE STATUS
-// ======================================
-
-export async function updateIncidentStatus(id,status){
-
+// Update report status.
+export async function updateIncidentStatus(id, status) {
     await updateDoc(
-
-        doc(db,"incidentReports",id),
-
-        {
-
-            status
-
-        }
-
+        doc(db, "incidentReports", id),
+        { status }
     );
-
 }
 
-// ======================================
-// DELETE REPORT
-// ======================================
-
-export async function deleteIncidentReport(id){
-
+// Delete a report.
+export async function deleteIncidentReport(id) {
     await deleteDoc(
-
-        doc(db,"incidentReports",id)
-
+        doc(db, "incidentReports", id)
     );
-
 }

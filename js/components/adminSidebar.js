@@ -22,6 +22,14 @@ export function loadAdminSidebar(activePage) {
                     <span>Dashboard</span>
                 </li>
 
+                <li class="${activePage==="applications"?"active":""}"
+                    onclick="location.href='admin-applications.html'">
+
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>Admin Requests</span>
+
+                </li>
+
                 <li class="${activePage==="announcements"?"active":""}"
                     onclick="location.href='admin-announcement.html'">
                     <i class="fa-solid fa-bullhorn"></i>

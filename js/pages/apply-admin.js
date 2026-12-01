@@ -5,141 +5,142 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 import {
-    collection,
-    addDoc,
-    serverTimestamp,
-    query,
-    where,
-    getDocs
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-// ======================
-// Elements
-// ======================
 
 const submitBtn = document.getElementById("submitApplication");
 
 const fullName = document.getElementById("fullName");
 const schoolEmail = document.getElementById("schoolEmail");
-const employeeId = document.getElementById("employeeId");
-const department = document.getElementById("department");
 const position = document.getElementById("position");
 const reason = document.getElementById("reason");
 
 const applicationStatus =
     document.getElementById("applicationStatus");
 
-// ======================
-// Authentication
-// ======================
+let currentUser = null;
+
+fullName.readOnly = true;
+schoolEmail.readOnly = true;
 
 onAuthStateChanged(auth, async (user) => {
-
     if (!user) {
-
         window.location.href = "login.html";
         return;
-
     }
 
-    const applications = await getDocs(
-        query(
-            collection(db, "adminApplications"),
-            where("userId", "==", user.uid)
-        )
+    currentUser = user;
+
+    const isGoogleUser = user.providerData.some(
+        provider => provider.providerId === "google.com"
     );
 
-    if (!applications.empty) {
-
-        const application = applications.docs[0].data();
-
-        applicationStatus.style.display = "block";
-
-        applicationStatus.innerHTML = `
-
-            <h2>Administrator Application</h2>
-
-            <p><strong>Status:</strong> ${application.status}</p>
-
-        `;
-
+    if (!isGoogleUser || !user.emailVerified) {
+        alert("Please sign in using a verified Google account.");
+        window.location.href = "login.html";
+        return;
     }
 
+    fullName.value = user.displayName || "";
+    schoolEmail.value = user.email || "";
+
+    try {
+        const adminSnap = await getDoc(
+            doc(db, "adminAllowlist", user.uid)
+        );
+
+        if (adminSnap.exists()) {
+            window.location.href = "admin-dashboard.html";
+            return;
+        }
+
+        const applicationRef = doc(
+            db, "adminApplications", user.uid
+        );
+
+        const applicationSnap = await getDoc(applicationRef);
+
+        if (applicationSnap.exists()) {
+            const application = applicationSnap.data();
+
+            applicationStatus.style.display = "block";
+            applicationStatus.textContent =
+                `Your administrator application status: ${application.status}`;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Application Already Submitted";
+        }
+
+    } catch (error) {
+        console.error("Application status check failed:", error);
+        alert("Unable to check your application status.");
+    }
 });
 
-// ======================
-// Submit Application
-// ======================
-
 submitBtn.addEventListener("click", async () => {
-
-// Check if user already has a pending application
-const existingApplications = await getDocs(
-    query(
-        collection(db, "adminApplications"),
-        where("userId", "==", auth.currentUser.uid),
-        where("status", "==", "pending")
-    )
-);
-
-if (!existingApplications.empty) {
-
-    alert("You already have a pending administrator application.");
-
-    return;
-
-}
+    if (!currentUser) {
+        alert("Please sign in first.");
+        return;
+    }
 
     if (
         !fullName.value.trim() ||
         !schoolEmail.value.trim() ||
-        !employeeId.value.trim() ||
-        !department.value.trim() ||
+        !position.value ||
         !reason.value.trim()
     ) {
-
-        alert("Please complete all fields.");
-
+        alert("Please complete all required fields.");
         return;
-
     }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
 
     try {
+        const applicationRef = doc(
+            db, "adminApplications", currentUser.uid
+        );
 
-        await addDoc(collection(db, "adminApplications"), {
+        const existing = await getDoc(applicationRef);
 
-            userId: auth.currentUser.uid,
+        if (existing.exists()) {
+            applicationStatus.style.display = "block";
+            applicationStatus.textContent =
+                `Your administrator application status: ${existing.data().status}`;
 
-            fullName: fullName.value.trim(),
+            submitBtn.textContent = "Application Already Submitted";
+            return;
+        }
 
-            schoolEmail: schoolEmail.value.trim(),
-
-            employeeId: employeeId.value.trim(),
-
-            department: department.value.trim(),
-
+        await setDoc(applicationRef, {
+            userId: currentUser.uid,
+            fullName: currentUser.displayName || fullName.value.trim(),
+            schoolEmail: currentUser.email.toLowerCase(),
             position: position.value,
-
             reason: reason.value.trim(),
-
             status: "pending",
-
             submittedAt: serverTimestamp()
-
         });
 
-        alert("✅ Application submitted successfully!");
+        applicationStatus.style.display = "block";
+        applicationStatus.textContent =
+            "Your administrator application has been submitted and is awaiting review.";
 
-        window.location.href = "dashboard.html";
+        submitBtn.textContent = "Application Submitted";
 
+        alert("Your application has been submitted successfully.");
+
+    } catch (error) {
+        console.error("Application submission error:", error);
+
+        alert(
+            "Unable to submit your application: " + error.message
+        );
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
     }
-
-    catch (error) {
-
-        console.error(error);
-
-        alert(error.message);
-
-    }
-
 });
