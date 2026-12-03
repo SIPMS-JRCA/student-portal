@@ -1,214 +1,526 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
 
-<meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <title>Announcements & Alerts | SIPMS</title>
 
-<title>Announcements | JRCA</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<link rel="stylesheet" href="css/style.css">
-
-<link rel="stylesheet" href="css/theme.css">
-
-<link rel="stylesheet" href="css/dashboard-v2.css">
-
-<link rel="stylesheet" href="css/admin.css">
-
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/dashboard-v2.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/admin-management.css">
 </head>
 
 <body>
 
 <header class="topbar-v2">
 
-<div class="topbar-left">
+    <div class="topbar-left">
 
-<button id="menuBtn" class="icon-btn">
+        <button id="menuBtn" class="icon-btn"
+                aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-<i class="fa-solid fa-bars"></i>
+        <div class="brand">
 
-</button>
+            <img src="images/JRCA LOGO.jpg"
+                 class="brand-logo"
+                 alt="JRCA Logo">
 
-<div class="brand">
+            <div class="brand-text">
+                <h2 class="desktop-title">
+                    JESUS REIGNS CHRISTIAN ACADEMY
+                </h2>
 
-<img src="images/JRCA LOGO.jpg"
-class="brand-logo">
+                <h2 class="mobile-title">JRCA</h2>
 
-<div class="brand-text">
+                <span class="desktop-subtitle">
+                    Safety Information & Preparedness Management System
+                </span>
 
-<h2 class="desktop-title">
+                <span class="mobile-subtitle">SIPMS</span>
+            </div>
 
-JESUS REIGNS CHRISTIAN ACADEMY
+        </div>
 
-</h2>
+    </div>
 
-<h2 class="mobile-title">
+    <div class="topbar-right">
 
-JRCA
+        <button id="notificationBell" class="icon-btn"
+                aria-label="Notifications">
 
-</h2>
+            <i class="fa-solid fa-bell"></i>
+            <span id="notificationCount">0</span>
 
-<span class="desktop-subtitle">
+        </button>
 
-Safety Information & Preparedness Management System
-
-</span>
-
-<span class="mobile-subtitle">
-
-SIPMS
-
-</span>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="topbar-right">
-
-<button id="notificationBell" class="icon-btn">
-
-<i class="fa-solid fa-bell"></i>
-
-<span id="notificationCount">0</span>
-
-</button>
-
-</div>
+    </div>
 
 </header>
 
 <div id="notificationPanel" class="notification-panel">
-
     <h3>Notifications</h3>
-
-    <div id="notificationList">
-
-        No notifications.
-
-    </div>
-
+    <div id="notificationList">No notifications.</div>
 </div>
 
 <div class="dashboard">
 
-<aside class="sidebar"></aside>
+    <aside class="sidebar"></aside>
 
-<main class="content">
+    <main class="content management-content">
 
-<section class="page-header">
+        <section class="page-header">
 
-<h1>
+            <h1>
+                <i class="fa-solid fa-bullhorn"></i>
+                Announcements & Alerts
+            </h1>
 
-📢 Announcements
+            <p>
+                Manage school announcements, emergency alerts,
+                weather advisories, and safety drills.
+            </p>
 
-</h1>
+        </section>
 
-<p>
+        <!-- SECTION NAVIGATION -->
 
-Create, publish and manage announcements for students and staff.
+        <nav class="management-tabs"
+             aria-label="Management sections">
 
-</p>
+            <button class="management-tab active"
+                    type="button"
+                    data-section="announcements">
 
-</section>
+                <i class="fa-solid fa-bullhorn"></i>
+                Announcements
 
-<section class="dashboard-grid">
+            </button>
 
-<div class="card">
+            <button class="management-tab"
+                    type="button"
+                    data-section="emergency">
 
-<h2>
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Emergency Alerts
 
-<i class="fa-solid fa-pen"></i>
+            </button>
 
-Create Announcement
+            <button class="management-tab"
+                    type="button"
+                    data-section="weather">
 
-</h2>
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+                Weather Advisories
 
-<br>
+            </button>
 
-<input
-id="title"
-type="text"
-placeholder="Announcement Title">
+            <button class="management-tab"
+                    type="button"
+                    data-section="drills">
 
-<br><br>
+                <i class="fa-solid fa-calendar-days"></i>
+                Drill Schedules
 
-<textarea
-id="message"
-rows="8"
-placeholder="Write your announcement..."></textarea>
+            </button>
 
-<br><br>
+        </nav>
 
-<select id="priority">
+        <!-- ANNOUNCEMENTS -->
 
-<option>General</option>
+        <section class="management-section"
+                 id="section-announcements">
 
-<option>Important</option>
+            <div class="management-heading">
+                <div>
+                    <h2>Announcements</h2>
+                    <p>Publish important information for students and staff.</p>
+                </div>
+            </div>
 
-<option>Emergency</option>
+            <div class="management-grid">
 
-</select>
+                <div class="management-card">
 
-<br><br>
+                    <h3 id="announcementFormHeading">
+                        <i class="fa-solid fa-pen"></i>
+                        Create Announcement
+                    </h3>
 
-<button id="postBtn" class="primary-btn">
+                    <form id="announcementForm">
 
-<i class="fa-solid fa-paper-plane"></i>
+                        <label for="title">Announcement Title</label>
 
-Post Announcement
+                        <input id="title"
+                               type="text"
+                               maxlength="120"
+                               placeholder="Enter announcement title"
+                               required>
 
-</button>
+                        <label for="message">Message</label>
 
-</div>
+                        <textarea id="message"
+                                  rows="6"
+                                  placeholder="Write your announcement..."
+                                  required></textarea>
 
-<div class="card">
+                        <label for="priority">Priority</label>
 
-<h2>
+                        <select id="priority">
+                            <option value="General">General</option>
+                            <option value="Important">Important</option>
+                            <option value="Emergency">Emergency</option>
+                        </select>
 
-<i class="fa-solid fa-clock-rotate-left"></i>
+                        <div class="form-actions">
 
-Recent Announcements
+                            <button type="submit"
+                                    id="postBtn"
+                                    class="primary-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Post Announcement
+                            </button>
 
-</h2>
+                            <button type="button"
+                                    id="cancelAnnouncementEdit"
+                                    class="secondary-btn"
+                                    hidden>
+                                Cancel
+                            </button>
 
-<br>
+                        </div>
 
-<div id="recentAnnouncements">
+                    </form>
 
-Loading announcements...
+                </div>
 
-</div>
+                <div class="management-card">
 
-</div>
+                    <h3>
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        Recent Announcements
+                    </h3>
 
-</section>
+                    <div id="recentAnnouncements"
+                         class="management-list">
+                        Loading announcements...
+                    </div>
 
-</main>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EMERGENCY ALERTS -->
+
+        <section class="management-section"
+                 id="section-emergency"
+                 hidden>
+
+            <div class="management-heading">
+                <div>
+                    <h2>Emergency Alerts</h2>
+                    <p>Publish urgent safety information and warnings.</p>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <div class="management-card">
+
+                    <h3 id="emergencyFormHeading">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        Create Emergency Alert
+                    </h3>
+
+                    <form id="emergencyForm">
+
+                        <label for="alertTitle">Alert Title</label>
+
+                        <input id="alertTitle"
+                               type="text"
+                               maxlength="120"
+                               placeholder="Enter alert title"
+                               required>
+
+                        <label for="alertMessage">Alert Message</label>
+
+                        <textarea id="alertMessage"
+                                  rows="6"
+                                  placeholder="Write the emergency alert..."
+                                  required></textarea>
+
+                        <label for="alertLevel">Alert Level</label>
+
+                        <select id="alertLevel">
+                            <option value="Emergency">Emergency</option>
+                            <option value="Warning">Warning</option>
+                            <option value="Advisory">Advisory</option>
+                        </select>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="sendAlertBtn"
+                                    class="primary-btn">
+                                <i class="fa-solid fa-bell"></i>
+                                Publish Alert
+                            </button>
+
+                            <button type="button"
+                                    id="cancelEmergencyEdit"
+                                    class="secondary-btn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="management-card">
+
+                    <h3>
+                        <i class="fa-solid fa-list"></i>
+                        Published Emergency Alerts
+                    </h3>
+
+                    <div id="alertList" class="management-list">
+                        Loading emergency alerts...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WEATHER ADVISORIES -->
+
+        <section class="management-section"
+                 id="section-weather"
+                 hidden>
+
+            <div class="management-heading">
+                <div>
+                    <h2>Weather Advisories</h2>
+                    <p>Publish weather-related safety information.</p>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <div class="management-card">
+
+                    <h3 id="weatherFormHeading">
+                        <i class="fa-solid fa-cloud-sun-rain"></i>
+                        Create Weather Advisory
+                    </h3>
+
+                    <form id="weatherForm">
+
+                        <label for="weatherTitle">Advisory Title</label>
+
+                        <input id="weatherTitle"
+                               type="text"
+                               maxlength="120"
+                               placeholder="Enter advisory title"
+                               required>
+
+                        <label for="weatherMessage">Message</label>
+
+                        <textarea id="weatherMessage"
+                                  rows="6"
+                                  placeholder="Write the weather advisory..."
+                                  required></textarea>
+
+                        <label for="weatherLevel">Weather Level</label>
+
+                        <select id="weatherLevel">
+                            <option value="Information">Information</option>
+                            <option value="Heavy Rain">Heavy Rain</option>
+                            <option value="Typhoon">Typhoon</option>
+                            <option value="Flood">Flood</option>
+                            <option value="Extreme Heat">Extreme Heat</option>
+                        </select>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="postWeatherBtn"
+                                    class="primary-btn">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                Publish Advisory
+                            </button>
+
+                            <button type="button"
+                                    id="cancelWeatherEdit"
+                                    class="secondary-btn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="management-card">
+
+                    <h3>
+                        <i class="fa-solid fa-list"></i>
+                        Published Weather Advisories
+                    </h3>
+
+                    <div id="weatherList" class="management-list">
+                        Loading weather advisories...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DRILL SCHEDULES -->
+
+        <section class="management-section"
+                 id="section-drills"
+                 hidden>
+
+            <div class="management-heading">
+                <div>
+                    <h2>Drill Schedules</h2>
+                    <p>Schedule and manage school safety drills.</p>
+                </div>
+            </div>
+
+            <div class="management-grid">
+
+                <div class="management-card">
+
+                    <h3 id="drillFormHeading">
+                        <i class="fa-solid fa-calendar-plus"></i>
+                        Create Drill Schedule
+                    </h3>
+
+                    <form id="drillForm">
+
+                        <label for="drillTitle">Drill Title</label>
+
+                        <input id="drillTitle"
+                               type="text"
+                               maxlength="120"
+                               placeholder="Enter drill title"
+                               required>
+
+                        <label for="drillType">Drill Type</label>
+
+                        <select id="drillType">
+                            <option value="Fire Drill">Fire Drill</option>
+                            <option value="Earthquake Drill">Earthquake Drill</option>
+                            <option value="Lockdown Drill">Lockdown Drill</option>
+                            <option value="Evacuation Drill">Evacuation Drill</option>
+                        </select>
+
+                        <label for="drillLocation">Location</label>
+
+                        <input id="drillLocation"
+                               type="text"
+                               placeholder="Enter drill location"
+                               required>
+
+                        <label for="drillDate">Date</label>
+
+                        <input id="drillDate"
+                               type="date"
+                               required>
+
+                        <label for="drillTime">Time</label>
+
+                        <input id="drillTime"
+                               type="time"
+                               required>
+
+                        <div class="form-actions">
+
+                            <button type="submit"
+                                    id="postDrillBtn"
+                                    class="primary-btn">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                Create Schedule
+                            </button>
+
+                            <button type="button"
+                                    id="cancelDrillEdit"
+                                    class="secondary-btn"
+                                    hidden>
+                                Cancel
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="management-card">
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Scheduled Drills
+                    </h3>
+
+                    <div id="drillList" class="management-list">
+                        Loading drill schedules...
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="management-footer">
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
+
+    </main>
 
 </div>
 
 <script type="module">
 
-import { loadAdminSidebar }
-from "./js/components/adminSidebar.js";
+    import { loadAdminSidebar }
+        from "./js/components/adminSidebar.js";
 
-loadAdminSidebar("announcements");
+    loadAdminSidebar("announcements");
 
 </script>
 
-<script type="module" src="js/pages/admin.js"></script>
+<script type="module"
+        src="js/pages/admin.js"></script>
 
-<script type="module" src="js/components/notifications.js"></script>
+<script type="module"
+        src="js/components/notifications.js"></script>
 
 </body>
-
 </html>

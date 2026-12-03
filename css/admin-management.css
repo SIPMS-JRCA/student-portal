@@ -1,0 +1,394 @@
+
+/* =====================================
+   SIPMS ADMIN MANAGEMENT PAGE
+===================================== */
+
+.management-content {
+    padding: 110px 32px 40px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.management-content .page-header {
+    margin-bottom: 28px;
+}
+
+.management-content .page-header h1 {
+    color: #1e3a5f;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.management-content .page-header p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* SECTION TABS */
+
+.management-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.management-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.management-tab:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+}
+
+.management-tab.active {
+    background: #1e3a5f;
+    border-color: #1e3a5f;
+    color: #ffffff;
+}
+
+/* SECTION CONTENT */
+
+.management-section[hidden] {
+    display: none !important;
+}
+
+.management-heading {
+    margin-bottom: 20px;
+}
+
+.management-heading h2 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.management-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.management-card {
+    min-width: 0;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.management-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1e3a5f;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+/* FORMS */
+
+.management-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.management-card label {
+    margin-top: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.management-card input,
+.management-card textarea,
+.management-card select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.management-card textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.management-card input:focus,
+.management-card textarea:focus,
+.management-card select:focus {
+    border-color: #2563eb;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.management-card button {
+    font-family: inherit;
+}
+
+.management-card .primary-btn,
+.management-card .secondary-btn {
+    min-height: 42px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.management-card .primary-btn {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.management-card .primary-btn:hover {
+    background: #1d4ed8;
+}
+
+.management-card .secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.management-card button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* RECORD LIST */
+
+.management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.record-card {
+    padding: 17px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.record-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.record-header h4 {
+    flex: 1;
+    min-width: 140px;
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.record-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.badge-general,
+.badge-information {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-important,
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-emergency {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-advisory {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.record-message {
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.record-date,
+.record-author {
+    display: block;
+    margin-top: 7px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.record-author {
+    margin-top: 5px;
+}
+
+.record-actions,
+.management-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.management-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-button {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.edit-button:hover {
+    background: #bfdbfe;
+}
+
+.delete-button:hover {
+    background: #fecaca;
+}
+
+/* DRILL DETAILS */
+
+.drill-details {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.drill-details p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* EMPTY STATE */
+
+.management-empty {
+    padding: 28px 15px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.management-footer {
+    margin-top: 40px;
+    padding: 22px 0;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .management-content {
+        margin-left: 0;
+        padding: 100px 17px 30px;
+    }
+
+    .management-content .page-header h1 {
+        font-size: 22px;
+    }
+
+    .management-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .management-tab {
+        padding: 11px 8px;
+        font-size: 11px;
+    }
+
+    .management-card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .management-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

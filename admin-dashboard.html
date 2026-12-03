@@ -1,344 +1,376 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <title>Administrator Dashboard | SIPMS</title>
 
-    <title>Admin Dashboard | JRCA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
-    <link rel="stylesheet" href="css/style.css">
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 
-    <link rel="stylesheet" href="css/theme.css">
-
-    <link rel="stylesheet" href="css/dashboard-v2.css">
-
-    <link rel="stylesheet" href="css/admin.css">
-
+    <link rel="stylesheet" href="css/dashboard-modern.css">
+    <link rel="stylesheet" href="css/admin-dashboard.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+<div class="app-layout">
 
-    <div class="topbar-left">
+    <!-- SIDEBAR -->
 
-        <button id="menuBtn" class="icon-btn">
+    <aside class="sidebar" id="sidebar"></aside>
 
-            <i class="fa-solid fa-bars"></i>
+    <!-- MAIN CONTENT -->
 
-        </button>
+    <main class="main-content">
 
-        <div class="brand">
+        <!-- TOPBAR -->
 
-            <img src="images/JRCA LOGO.jpg"
-                 class="brand-logo">
+        <header class="topbar">
 
-            <div class="brand-text">
+            <button
+                class="menu-toggle"
+                id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
-                <h2 class="desktop-title">
-
-                    JESUS REIGNS CHRISTIAN ACADEMY
-
-                </h2>
-
-                <h2 class="mobile-title">
-
-                    JRCA
-
-                </h2>
-
-                <span class="desktop-subtitle">
-
-                    Safety Information & Preparedness Management System
-
+            <div>
+                <span class="eyebrow">
+                    SAFETY INFORMATION & PREPAREDNESS
                 </span>
 
-                <span class="mobile-subtitle">
+                <h1>Administrator Dashboard</h1>
+            </div>
 
-                    SIPMS
+            <button
+                id="notificationBell"
+                class="notification-link"
+                aria-label="View notifications"
+            >
+                <i class="fa-regular fa-bell"></i>
+                <span id="notificationCount">0</span>
+            </button>
 
-                </span>
+        </header>
 
+        <!-- NOTIFICATIONS -->
+
+        <div id="notificationPanel" class="notification-panel">
+
+            <h3>Notifications</h3>
+
+            <div id="notificationList">
+                No notifications.
             </div>
 
         </div>
 
-    </div>
+        <!-- WELCOME SECTION -->
 
-    <div class="topbar-right">
-
-        <button id="notificationBell"
-                class="icon-btn">
-
-            <i class="fa-solid fa-bell"></i>
-
-            <span id="notificationCount">0</span>
-
-        </button>
-
-    </div>
-
-</header>
-
-<div id="notificationPanel"
-     class="notification-panel">
-
-    <h3>Notifications</h3>
-
-    <div id="notificationList">
-
-        No notifications.
-
-    </div>
-
-</div>
-
-<div class="dashboard">
-
-    <aside class="sidebar"></aside>
-
-    <main class="content">
-
-        <!-- HERO -->
-
-        <section class="hero">
+        <section class="guides-welcome admin-welcome">
 
             <div>
 
-                <h1 id="greeting">
+                <span class="eyebrow">ADMINISTRATOR PORTAL</span>
 
+                <h2 id="greeting">
                     Welcome, Administrator
-
-                </h1>
+                </h2>
 
                 <p>
-
-                    Safety Information & Preparedness Management System
-
+                    Manage school safety information, monitor incident
+                    reports, and keep the school community informed
+                    and prepared.
                 </p>
 
-            </div>
-
-            <div class="hero-date">
-
-                <i class="fa-solid fa-calendar-days"></i>
-
-                <span id="currentDate">
-
-                    Loading...
-
-                </span>
-
-            </div>
-
-        </section>
-
-        <!-- STATISTICS -->
-
-        <section class="stats-grid">
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-users"></i>
-
-                <h2 id="totalUsers">0</h2>
-
-                <span>Total Users</span>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-user-graduate"></i>
-
-                <h2 id="totalStudents">0</h2>
-
-                <span>Students</span>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-user-shield"></i>
-
-                <h2 id="totalAdmins">0</h2>
-
-                <span>Administrators</span>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-bullhorn"></i>
-
-                <h2 id="totalAnnouncements">0</h2>
-
-                <span>Announcements</span>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-file-circle-exclamation"></i>
-
-                <h2 id="totalReports">0</h2>
-
-                <span>Incident Reports</span>
-
-            </div>
-
-            <div class="stat-card">
-
-                <i class="fa-solid fa-triangle-exclamation"></i>
-
-                <h2 id="activeAlerts">0</h2>
-
-                <span>Emergency Alerts</span>
-
-            </div>
-
-        </section>
-
-        <!-- MAIN GRID -->
-
-        <section class="dashboard-grid">
-
-            <div class="card dashboard-card">
-
-                <h2>
-
-                    <i class="fa-solid fa-clock-rotate-left"></i>
-
-                    Recent Activity
-
-                </h2>
-
-                <br>
-
-                <div id="recentActivity">
-
-                    Loading recent activity...
-
-                 </div>
-
-            </div>
-
-            <div class="card dashboard-card">
-
-                <h2>
-
-                    <i class="fa-solid fa-server"></i>
-
-                    System Status
-
-                </h2>
-
-                <br>
-
-                <div class="status-grid">
-
-                    <div class="status-item">
-
-                        🟢 Firebase Connected
-
-                    </div>
-
-                    <div class="status-item">
-
-                        🟢 Authentication Online
-
-                    </div>
-
-                    <div class="status-item">
-
-                        🟢 Firestore Database
-
-                    </div>
-
-                    <div class="status-item">
-
-                        🟢 Notification Service
-
-                    </div>
-
-                    <div class="status-item">
-
-                        🟢 Emergency System Ready
-
-                    </div>
-
-                    <div class="status-item">
-
-                        🟢 Administrator Portal
-
-                    </div>
-
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate">Loading date...</span>
                 </div>
 
             </div>
 
-        </section>
-
-        <section class="card">
-
-            <h2>
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                System Overview
-
-            </h2>
-
-            <br>
-
-            <p>
-
-                Welcome to the Safety Information & Preparedness Management System Administrator Dashboard.
-
-            </p>
-
-            <br>
-
-            <p>
-
-                From this dashboard you can manage announcements, emergency alerts, incident reports, weather advisories, evacuation information, drill schedules, user accounts, and administrator applications.
-
-            </p>
-
-            <br>
-
-            <p>
-
-                Use the navigation menu on the left to access every administrative module.
-
-            </p>
+            <div class="guides-welcome-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
 
         </section>
+
+        <!-- SAFETY OVERVIEW -->
+
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Safety Overview</h2>
+                    <p>
+                        Monitor the latest information recorded
+                        in the SIPMS database.
+                    </p>
+                </div>
+            </div>
+
+            <div class="summary-grid">
+
+                <a
+                    href="admin-announcement.html"
+                    class="summary-card"
+                >
+                    <div class="summary-icon summary-blue">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+
+                    <div>
+                        <p>Announcements</p>
+                        <h3 id="totalAnnouncements">—</h3>
+                    </div>
+                </a>
+
+                <a
+                    href="admin-announcement.html"
+                    class="summary-card"
+                >
+                    <div class="summary-icon summary-red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Active Emergency Alerts</p>
+                        <h3 id="activeAlerts">—</h3>
+                    </div>
+                </a>
+
+                <a
+                    href="admin-announcement.html"
+                    class="summary-card"
+                >
+                    <div class="summary-icon summary-orange">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+
+                    <div>
+                        <p>Weather Advisories</p>
+                        <h3 id="totalWeatherAdvisories">—</h3>
+                    </div>
+                </a>
+
+                <a
+                    href="admin-announcement.html"
+                    class="summary-card"
+                >
+                    <div class="summary-icon summary-green">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Scheduled Drills</p>
+                        <h3 id="totalDrills">—</h3>
+                    </div>
+                </a>
+
+                <a
+                    href="admin-incidents.html"
+                    class="summary-card"
+                >
+                    <div class="summary-icon summary-purple">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Incident Reports</p>
+                        <h3 id="totalReports">—</h3>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+
+        <section class="guides-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Administrative Tasks</h2>
+                    <p>
+                        Access the main tools for managing
+                        school safety information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <a
+                    href="admin-applications.html"
+                    class="quick-card"
+                >
+                    <div class="card-icon blue">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+
+                    <h3>Admin Requests</h3>
+
+                    <p>
+                        Review administrator applications
+                        and manage approved access.
+                    </p>
+
+                    <span class="card-action">
+                        Review requests
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <a
+                    href="admin-announcement.html"
+                    class="quick-card"
+                >
+                    <div class="card-icon blue">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+
+                    <h3>Announcements & Alerts</h3>
+
+                    <p>
+                        Publish announcements, emergency alerts,
+                        weather advisories, and drill schedules.
+                    </p>
+
+                    <span class="card-action">
+                        Manage updates
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <a
+                    href="admin-incidents.html"
+                    class="quick-card"
+                >
+                    <div class="card-icon purple">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                    </div>
+
+                    <h3>Incident Reports</h3>
+
+                    <p>
+                        Review submitted safety incident reports
+                        and update their status.
+                    </p>
+
+                    <span class="card-action">
+                        View reports
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <a
+                    href="admin-evacuation.html"
+                    class="quick-card"
+                >
+                    <div class="card-icon red">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+
+                    <h3>Evacuation Information</h3>
+
+                    <p>
+                        Manage evacuation maps and important
+                        evacuation information.
+                    </p>
+
+                    <span class="card-action">
+                        Manage information
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT ANNOUNCEMENTS -->
+
+        <section class="guides-section activity-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Announcements</h2>
+                    <p>
+                        Review the latest updates published
+                        through the administrator portal.
+                    </p>
+                </div>
+
+                <a
+                    href="admin-announcement.html"
+                    class="view-all-link"
+                >
+                    View all
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="activity-card">
+                <div id="recentActivity">
+                    <p class="loading-message">
+                        Loading recent announcements...
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>
+                Safety Information & Preparedness Management System
+            </p>
+
+            <span>Jesus Reigns Christian Academy</span>
+        </footer>
 
     </main>
 
 </div>
 
+<!-- ADMIN SIDEBAR -->
+
 <script type="module">
+    import { loadAdminSidebar }
+    from "./js/components/adminSidebar.js";
 
-import { loadAdminSidebar }
-from "./js/components/adminSidebar.js";
-
-loadAdminSidebar("dashboard");
-
+    loadAdminSidebar("dashboard");
 </script>
 
-<script type="module" src="js/pages/admin-dashboard.js"></script>
+<!-- PAGE SCRIPTS -->
 
-<script type="module" src="js/components/notifications.js"></script>
+<script
+    type="module"
+    src="js/pages/admin-dashboard.js"
+></script>
+
+<script
+    type="module"
+    src="js/components/notifications.js"
+></script>
 
 </body>
-
 </html>

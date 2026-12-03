@@ -1,0 +1,302 @@
+
+/* =====================================
+   SIPMS ADMINISTRATOR APPLICATION
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #f1f5f9;
+    color: #172554;
+}
+
+/* HEADER */
+
+.application-header {
+    min-height: 85px;
+    padding: 15px 6%;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.header-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.header-brand strong {
+    display: block;
+    color: #172554;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.header-brand span {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.logout-btn {
+    padding: 11px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #f8fafc;
+}
+
+/* MAIN */
+
+.application-container {
+    width: 100%;
+    min-height: calc(100vh - 85px);
+    padding: 55px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* APPLICATION CARD */
+
+.application-card {
+    width: 100%;
+    max-width: 680px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+/* HEADING */
+
+.application-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.heading-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 21px;
+}
+
+.eyebrow {
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.application-heading h1 {
+    margin: 5px 0;
+    color: #172554;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.application-heading p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* NOTICE */
+
+.application-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: #1e40af;
+}
+
+.application-notice i {
+    margin-top: 2px;
+}
+
+.application-notice p {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* STATUS */
+
+.application-status {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px 0 43px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    background: #f8fafc;
+    color: #475569;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.input-wrapper input:focus {
+    border-color: #2563eb;
+}
+
+/* SUBMIT BUTTON */
+
+.submit-btn {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 7px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #1d4ed8;
+}
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* FOOTER */
+
+.application-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #94a3b8;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.application-footer span {
+    display: block;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .application-header {
+        padding: 13px 17px;
+    }
+
+    .header-brand img {
+        width: 43px;
+        height: 43px;
+    }
+
+    .header-brand strong {
+        font-size: 10px;
+    }
+
+    .header-brand span {
+        max-width: 190px;
+        font-size: 9px;
+    }
+
+    .logout-btn {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .application-container {
+        padding: 25px 14px;
+    }
+
+    .application-card {
+        padding: 23px 19px;
+    }
+
+    .application-heading h1 {
+        font-size: 18px;
+    }
+
+    .application-heading p {
+        font-size: 11px;
+    }
+}

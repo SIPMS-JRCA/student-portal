@@ -1,8 +1,10 @@
+
 import { auth, db } from "./firebase.js";
 
 import {
     GoogleAuthProvider,
-    signInWithPopup
+    signInWithPopup,
+    signOut
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 import {
@@ -17,35 +19,69 @@ const provider = new GoogleAuthProvider();
 if (googleLoginBtn) {
     googleLoginBtn.addEventListener("click", async () => {
         googleLoginBtn.disabled = true;
-        googleLoginBtn.textContent = "Signing in...";
+        googleLoginBtn.innerHTML = "Signing in...";
 
         try {
             const result = await signInWithPopup(auth, provider);
             const user = result.user;
 
-            if (!user.emailVerified || !user.email) {
-                throw new Error("Please use a verified Google account.");
+            const isGoogleAccount = user.providerData.some(
+                (item) => item.providerId === "google.com"
+            );
+
+            if (!isGoogleAccount || !user.emailVerified || !user.email) {
+                await signOut(auth);
+                throw new Error(
+                    "Please sign in using a verified Google account."
+                );
             }
 
-            const adminRef = doc(db, "adminAllowlist", user.uid);
+            const adminRef = doc(
+                db,
+                "adminAllowlist",
+                user.uid
+            );
+
             const adminSnap = await getDoc(adminRef);
+
+            const approvedEmail = adminSnap.exists()
+                ? String(adminSnap.data().email || "")
+                    .trim()
+                    .toLowerCase()
+                : "";
+
+            const signedInEmail = user.email.trim().toLowerCase();
 
             if (
                 adminSnap.exists() &&
-                adminSnap.data().email === user.email.toLowerCase()
+                approvedEmail === signedInEmail
             ) {
-                window.location.href = "admin-dashboard.html";
-            } else {
-                window.location.href = "apply-admin.html";
+                window.location.replace("admin-dashboard.html");
+                return;
             }
 
-        } catch (error) {
-            console.error("Google sign-in error:", error);
-            alert(error.message || "Unable to sign in with Google.");
+            await signOut(auth);
 
+            alert(
+                "Your Google account is not yet approved " +
+                "for administrator access. You may request " +
+                "administrator access using the application form."
+            );
+
+        } catch (error) {
+            console.error("Administrator login error:", error);
+
+            if (error.code !== "auth/popup-closed-by-user") {
+                alert(
+                    error.message ||
+                    "Unable to sign in with Google."
+                );
+            }
+        } finally {
             googleLoginBtn.disabled = false;
             googleLoginBtn.innerHTML =
-                '<i class="fa-brands fa-google"></i> Continue with Google';
+                '<i class="fa-brands fa-google"></i> ' +
+                'Continue with Google';
         }
     });
 }

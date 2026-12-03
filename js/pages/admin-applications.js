@@ -1,118 +1,241 @@
+
 import { auth, db } from "../firebase.js";
-import { protectAdminPage } from "../components/adminGuard.js";
+
+import {
+    protectAdminPage
+} from "../components/adminGuard.js";
 
 import {
     collection,
     getDocs,
     doc,
     writeBatch,
-    serverTimestamp
+    serverTimestamp,
+    query,
+    orderBy
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-protectAdminPage();
 
 const applicationsContainer =
     document.getElementById("applicationsContainer");
 
-loadApplications();
+// ======================================
+// INITIALIZE
+// ======================================
+
+async function initializePage() {
+
+    const authorized = await protectAdminPage();
+
+    if (!authorized) return;
+
+    await loadApplications();
+
+}
+
+initializePage();
+
+// ======================================
+// LOAD APPLICATIONS
+// ======================================
 
 async function loadApplications() {
-    applicationsContainer.textContent = "Loading applications...";
+
+    applicationsContainer.textContent =
+        "Loading applications...";
 
     try {
-        const snapshot = await getDocs(
-            collection(db, "adminApplications")
+
+        const applicationsQuery = query(
+            collection(db, "adminApplications"),
+            orderBy("submittedAt", "desc")
         );
+
+        const snapshot = await getDocs(applicationsQuery);
 
         applicationsContainer.innerHTML = "";
 
         if (snapshot.empty) {
+
             applicationsContainer.textContent =
                 "There are no administrator applications yet.";
+
             return;
         }
 
         snapshot.forEach((applicationDoc) => {
+
             const app = applicationDoc.data();
 
             const card = document.createElement("div");
+
             card.className = "card";
 
-            function addText(label, value) {
-                const paragraph = document.createElement("p");
-                const strong = document.createElement("strong");
-
-                strong.textContent = label + ": ";
-                paragraph.appendChild(strong);
-                paragraph.appendChild(
-                    document.createTextNode(value || "Not provided")
-                );
-
-                card.appendChild(paragraph);
-            }
-
             const heading = document.createElement("h3");
-            heading.textContent = app.fullName || "Unnamed Applicant";
+
+            heading.textContent =
+                app.fullName || "Unnamed Applicant";
+
             card.appendChild(heading);
 
-            addText("Email", app.applicantEmail || app.schoolEmail);
-            addText("Employee ID", app.employeeId);
-            addText("Department", app.department);
-            addText("Position", app.position);
-            addText("Reason", app.reason);
-            addText("Status", app.status);
+            addText(card, "Email", app.schoolEmail);
+            addText(card, "Firebase UID", app.uid);
+            addText(card, "Status", app.status);
 
             if (app.submittedAt?.toDate) {
+
                 addText(
+                    card,
                     "Submitted",
                     app.submittedAt.toDate().toLocaleString()
                 );
+
             }
 
             if (app.status === "pending") {
-                const approveBtn = document.createElement("button");
+
+                const buttonContainer =
+                    document.createElement("div");
+
+                buttonContainer.style.display = "flex";
+                buttonContainer.style.gap = "10px";
+                buttonContainer.style.marginTop = "15px";
+
+                const approveBtn =
+                    document.createElement("button");
+
                 approveBtn.textContent = "Accept";
                 approveBtn.className = "approveBtn";
 
-                approveBtn.addEventListener("click", () => {
-                    approveApplication(applicationDoc.id, app);
-                });
+                const declineBtn =
+                    document.createElement("button");
 
-                const declineBtn = document.createElement("button");
                 declineBtn.textContent = "Decline";
                 declineBtn.className = "rejectBtn";
 
-                declineBtn.addEventListener("click", () => {
-                    declineApplication(applicationDoc.id);
-                });
+                approveBtn.addEventListener(
+                    "click",
+                    async () => {
 
-                card.appendChild(approveBtn);
-                card.appendChild(declineBtn);
+                        approveBtn.disabled = true;
+                        declineBtn.disabled = true;
+
+                        await approveApplication(
+                            applicationDoc.id,
+                            app
+                        );
+
+                    }
+                );
+
+                declineBtn.addEventListener(
+                    "click",
+                    async () => {
+
+                        approveBtn.disabled = true;
+                        declineBtn.disabled = true;
+
+                        await declineApplication(
+                            applicationDoc.id,
+                            app
+                        );
+
+                    }
+                );
+
+                buttonContainer.appendChild(approveBtn);
+                buttonContainer.appendChild(declineBtn);
+
+                card.appendChild(buttonContainer);
+
             }
 
             applicationsContainer.appendChild(card);
+
         });
 
     } catch (error) {
-        console.error("Unable to load applications:", error);
+
+        console.error(
+            "Unable to load applications:",
+            error
+        );
+
         applicationsContainer.textContent =
-            "Unable to load administrator applications.";
+            "Unable to load applications: " + error.message;
+
     }
+
 }
 
-async function approveApplication(applicationId, app) {
-    const confirmed = confirm(
-        `Approve administrator access for ${app.fullName}?`
+// ======================================
+// DISPLAY APPLICATION INFORMATION
+// ======================================
+
+function addText(card, label, value) {
+
+    const paragraph = document.createElement("p");
+
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+
+    paragraph.appendChild(strong);
+
+    paragraph.appendChild(
+        document.createTextNode(value || "Not provided")
     );
 
-    if (!confirmed) return;
+    card.appendChild(paragraph);
 
-    if (!app.userId || !app.applicantEmail) {
-        alert("This application is missing its account information.");
+}
+
+// ======================================
+// APPROVE APPLICATION
+// ======================================
+
+async function approveApplication(applicationId, app) {
+
+    if (
+        app.status !== "pending" ||
+        !app.uid ||
+        !app.schoolEmail
+    ) {
+
+        alert(
+            "This application is incomplete or has already " +
+            "been reviewed."
+        );
+
+        await loadApplications();
         return;
+
+    }
+
+    const confirmed = confirm(
+        `Approve the application submitted by ${app.fullName}?`
+    );
+
+    if (!confirmed) {
+
+        await loadApplications();
+        return;
+
     }
 
     try {
+
+        const currentAdmin = auth.currentUser;
+
+        if (!currentAdmin) {
+            throw new Error("Administrator session not found.");
+        }
+
+        const email = app.schoolEmail.trim();
+
+        if (!email) {
+            throw new Error("Applicant email is missing.");
+        }
+
         const batch = writeBatch(db);
 
         const applicationRef = doc(
@@ -124,59 +247,110 @@ async function approveApplication(applicationId, app) {
         const allowlistRef = doc(
             db,
             "adminAllowlist",
-            app.userId
+            app.uid
         );
-
-        batch.set(allowlistRef, {
-            uid: app.userId,
-            email: app.applicantEmail.toLowerCase(),
-            approvedAt: serverTimestamp(),
-            approvedBy: auth.currentUser.uid
-        });
 
         batch.update(applicationRef, {
+
             status: "approved",
             reviewedAt: serverTimestamp(),
-            reviewedBy: auth.currentUser.uid
+            reviewedBy: currentAdmin.uid
+
+        });
+
+        batch.set(allowlistRef, {
+
+            uid: app.uid,
+            email: email,
+            approvedAt: serverTimestamp(),
+            sourceApplicationId: applicationId
+
         });
 
         await batch.commit();
 
-        alert("Administrator application approved.");
-        loadApplications();
-
-    } catch (error) {
-        console.error("Approval failed:", error);
-        alert("Unable to approve this application: " + error.message);
-    }
-}
-
-async function declineApplication(applicationId) {
-    const confirmed = confirm(
-        "Are you sure you want to decline this application?"
-    );
-
-    if (!confirmed) return;
-
-    try {
-        const batch = writeBatch(db);
-
-        batch.update(
-            doc(db, "adminApplications", applicationId),
-            {
-                status: "declined",
-                reviewedAt: serverTimestamp(),
-                reviewedBy: auth.currentUser.uid
-            }
+        alert(
+            "Application approved. Administrator access has been granted."
         );
 
-        await batch.commit();
+    } catch (error) {
+
+        console.error("Approval failed:", error);
+
+        alert(
+            "Unable to approve this application: " +
+            error.message
+        );
+
+    }
+
+    await loadApplications();
+
+}
+
+// ======================================
+// DECLINE APPLICATION
+// ======================================
+
+async function declineApplication(applicationId, app) {
+
+    if (app.status !== "pending") {
+
+        alert("This application has already been reviewed.");
+
+        await loadApplications();
+        return;
+
+    }
+
+    const confirmed = confirm(
+        `Decline the application submitted by ${app.fullName}?`
+    );
+
+    if (!confirmed) {
+
+        await loadApplications();
+        return;
+
+    }
+
+    try {
+
+        const currentAdmin = auth.currentUser;
+
+        if (!currentAdmin) {
+            throw new Error("Administrator session not found.");
+        }
+
+        const applicationRef = doc(
+            db,
+            "adminApplications",
+            applicationId
+        );
+
+        await writeBatch(db)
+            .update(applicationRef, {
+
+                status: "declined",
+                reviewedAt: serverTimestamp(),
+                reviewedBy: currentAdmin.uid
+
+            })
+            .commit();
 
         alert("Application declined.");
-        loadApplications();
 
     } catch (error) {
+
         console.error("Decline failed:", error);
-        alert("Unable to decline this application: " + error.message);
+
+        alert(
+            "Unable to decline this application: " +
+            error.message
+        );
+
     }
+
+    await loadApplications();
+
 }

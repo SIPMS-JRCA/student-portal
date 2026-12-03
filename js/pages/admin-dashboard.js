@@ -1,10 +1,6 @@
+
 import { auth, db } from "../firebase.js";
-
 import { protectAdminPage } from "../components/adminGuard.js";
-
-import {
-    onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 import {
     collection,
@@ -15,57 +11,66 @@ import {
     limit,
     doc,
     getDoc
-}
-from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-protectAdminPage();
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
 // ======================================
-// Elements
+// ELEMENTS
 // ======================================
 
-const greeting =
-document.getElementById("greeting");
-
-const totalUsers =
-document.getElementById("totalUsers");
-
-const totalStudents =
-document.getElementById("totalStudents");
-
-const totalAdmins =
-document.getElementById("totalAdmins");
+const greeting = document.getElementById("greeting");
+const currentDate = document.getElementById("currentDate");
+const recentActivity = document.getElementById("recentActivity");
 
 const totalAnnouncements =
-document.getElementById("totalAnnouncements");
-
-const totalReports =
-document.getElementById("totalReports");
+    document.getElementById("totalAnnouncements");
 
 const activeAlerts =
-document.getElementById("activeAlerts");
+    document.getElementById("activeAlerts");
 
-const recentActivity =
-document.getElementById("recentActivity");
+const totalWeatherAdvisories =
+    document.getElementById("totalWeatherAdvisories");
 
-const currentDate =
-document.getElementById("currentDate");
+const totalDrills =
+    document.getElementById("totalDrills");
+
+const totalReports =
+    document.getElementById("totalReports");
 
 // ======================================
-// Authentication
+// INITIALIZATION
 // ======================================
 
-onAuthStateChanged(auth, async (user) => {
+async function initializeDashboard() {
+    const authorized = await protectAdminPage();
 
-    if (!user) {
-
-        location.href = "login.html";
+    if (!authorized) {
         return;
-
     }
 
-    currentDate.textContent =
-    new Date().toLocaleDateString(
+    const user = auth.currentUser;
+
+    if (!user) {
+        return;
+    }
+
+    setCurrentDate();
+
+    await loadAdminName(user.uid);
+
+    await Promise.all([
+        loadStatistics(),
+        loadRecentActivity()
+    ]);
+}
+
+// ======================================
+// DATE
+// ======================================
+
+function setCurrentDate() {
+    if (!currentDate) return;
+
+    currentDate.textContent = new Date().toLocaleDateString(
         undefined,
         {
             weekday: "long",
@@ -74,259 +79,256 @@ onAuthStateChanged(auth, async (user) => {
             day: "numeric"
         }
     );
+}
 
-    // Load admin name
-    const userSnap = await getDoc(doc(db, "users", user.uid));
+// ======================================
+// ADMIN NAME
+// ======================================
 
-    if (userSnap.exists() && greeting) {
+async function loadAdminName(uid) {
+    if (!greeting) return;
 
-        const data = userSnap.data();
+    try {
+        const userSnapshot = await getDoc(
+            doc(db, "users", uid)
+        );
+
+        let name =
+            auth.currentUser?.displayName || "Administrator";
+
+        if (userSnapshot.exists()) {
+            const data = userSnapshot.data();
+
+            const fullName = [
+                data.firstName,
+                data.secondName,
+                data.lastName
+            ]
+                .filter(
+                    value =>
+                        typeof value === "string" &&
+                        value.trim() !== ""
+                )
+                .join(" ");
+
+            name = fullName || data.username || name;
+        }
 
         const hour = new Date().getHours();
 
-        let greet = "Good Evening";
+        let greetingText = "Good Evening";
 
         if (hour < 12) {
-
-            greet = "Good Morning";
-
+            greetingText = "Good Morning";
         } else if (hour < 18) {
-
-            greet = "Good Afternoon";
-
+            greetingText = "Good Afternoon";
         }
 
-        const fullName = [
-            data.firstName,
-            data.secondName,
-            data.lastName
-        ]
-        .filter(name => name && name.trim() !== "")
-        .join(" ");
+        greeting.textContent = `${greetingText}, ${name}`;
 
-        greeting.textContent = `${greet}, ${fullName}`;
-
-    }
-
-    loadStatistics();
-
-    loadRecentActivity();
-
-});
-
-// ======================================
-// Statistics
-// ======================================
-
-async function loadStatistics(){
-
-    // Users
-
-    const users=
-    await getDocs(
-        collection(db,"users")
-    );
-
-    totalUsers.textContent=
-    users.size;
-
-    // Students
-
-    const students=
-    await getDocs(
-
-        query(
-
-            collection(db,"users"),
-
-            where("role","==","student")
-
-        )
-
-    );
-
-    totalStudents.textContent=
-    students.size;
-
-    // Admins
-
-    const admins=
-    await getDocs(
-
-        query(
-
-            collection(db,"users"),
-
-            where("role","==","admin")
-
-        )
-
-    );
-
-    totalAdmins.textContent=
-    admins.size;
-
-    // Announcements
-
-    const announcements=
-    await getDocs(
-
-        collection(db,"announcements")
-
-    );
-
-    totalAnnouncements.textContent=
-    announcements.size;
-
-    // Incident Reports
-
-    try{
-
-        const reports=
-        await getDocs(
-
-            collection(db,"incidentReports")
-
+    } catch (error) {
+        console.error(
+            "Unable to load administrator name:",
+            error
         );
 
-        totalReports.textContent=
-        reports.size;
-
+        greeting.textContent = "Welcome, Administrator";
     }
-
-    catch{
-
-        totalReports.textContent="0";
-
-    }
-
-    // Emergency Alerts
-
-    try{
-
-        const alerts=
-        await getDocs(
-
-            query(
-
-                collection(db,"emergencyAlerts"),
-
-                where("status","==","active")
-
-            )
-
-        );
-
-        activeAlerts.textContent=
-        alerts.size;
-
-    }
-
-    catch{
-
-        activeAlerts.textContent="0";
-
-    }
-
 }
 
 // ======================================
-// Recent Activity
+// COLLECTION COUNTS
 // ======================================
 
-async function loadRecentActivity(){
-
-    try{
-
-        const snapshot=
-        await getDocs(
-
-            query(
-
-                collection(db,"announcements"),
-
-                orderBy("createdAt","desc"),
-
-                limit(5)
-
-            )
-
+async function getCollectionCount(collectionName) {
+    try {
+        const snapshot = await getDocs(
+            collection(db, collectionName)
         );
 
-        if(snapshot.empty){
+        return snapshot.size;
 
-            recentActivity.innerHTML=`
+    } catch (error) {
+        console.error(
+            `Unable to load ${collectionName}:`,
+            error
+        );
 
-                <div class="activity-item">
+        return null;
+    }
+}
 
-                    No recent activity.
+// ======================================
+// ACTIVE EMERGENCY ALERTS
+// ======================================
 
-                </div>
+async function loadActiveAlertCount() {
+    try {
+        const snapshot = await getDocs(
+            query(
+                collection(db, "emergencyAlerts"),
+                where("status", "==", "active")
+            )
+        );
 
-            `;
+        return snapshot.size;
 
+    } catch (error) {
+        console.error(
+            "Unable to load emergency alerts:",
+            error
+        );
+
+        return null;
+    }
+}
+
+// ======================================
+// DISPLAY STATISTICS
+// ======================================
+
+function displayCount(element, value) {
+    if (!element) return;
+
+    element.textContent =
+        value === null ? "—" : value;
+}
+
+async function loadStatistics() {
+    const [
+        announcements,
+        alerts,
+        weather,
+        drills,
+        reports
+    ] = await Promise.all([
+        getCollectionCount("announcements"),
+        loadActiveAlertCount(),
+        getCollectionCount("weatherAdvisories"),
+        getCollectionCount("drillSchedules"),
+        getCollectionCount("incidentReports")
+    ]);
+
+    displayCount(totalAnnouncements, announcements);
+    displayCount(activeAlerts, alerts);
+    displayCount(totalWeatherAdvisories, weather);
+    displayCount(totalDrills, drills);
+    displayCount(totalReports, reports);
+}
+
+// ======================================
+// RECENT ANNOUNCEMENTS
+// ======================================
+
+async function loadRecentActivity() {
+    if (!recentActivity) return;
+
+    try {
+        const snapshot = await getDocs(
+            query(
+                collection(db, "announcements"),
+                orderBy("createdAt", "desc"),
+                limit(5)
+            )
+        );
+
+        recentActivity.replaceChildren();
+
+        if (snapshot.empty) {
+            const emptyMessage = document.createElement("p");
+
+            emptyMessage.className = "empty-message";
+            emptyMessage.textContent =
+                "There are no announcements yet.";
+
+            recentActivity.appendChild(emptyMessage);
             return;
-
         }
 
-        recentActivity.innerHTML="";
+        snapshot.forEach(documentSnapshot => {
+            const item = documentSnapshot.data();
 
-        snapshot.forEach(doc=>{
+            const activityItem =
+                document.createElement("div");
 
-            const item=doc.data();
+            activityItem.className = "activity-item";
 
-            const date=item.createdAt
-            ? item.createdAt.toDate().toLocaleString()
-            : "";
+            const icon = document.createElement("div");
+            icon.className = "activity-icon";
 
-            recentActivity.innerHTML+=`
+            const iconElement = document.createElement("i");
+            iconElement.className = "fa-solid fa-bullhorn";
 
-                <div class="activity-item">
+            icon.appendChild(iconElement);
 
-                    <strong>
+            const content = document.createElement("div");
+            content.className = "activity-content";
 
-                        📢 ${item.title}
+            const title = document.createElement("h3");
 
-                    </strong>
+            title.textContent =
+                item.title || "Untitled Announcement";
 
-                    <br><br>
+            const message = document.createElement("p");
+            message.textContent = item.message || "";
 
-                    <small>
+            const details = document.createElement("small");
 
-                        ${item.postedBy}
+            let dateText = "Date unavailable";
 
-                    </small>
+            if (
+                item.createdAt &&
+                typeof item.createdAt.toDate === "function"
+            ) {
+                dateText =
+                    item.createdAt.toDate().toLocaleString();
+            }
 
-                    <br>
+            const postedBy =
+                item.postedBy || "Administrator";
 
-                    <small>
+            details.textContent =
+                `Posted by ${postedBy} • ${dateText}`;
 
-                        ${date}
+            content.appendChild(title);
 
-                    </small>
+            if (item.message) {
+                content.appendChild(message);
+            }
 
-                </div>
+            content.appendChild(details);
 
-            `;
+            activityItem.appendChild(icon);
+            activityItem.appendChild(content);
 
+            recentActivity.appendChild(activityItem);
         });
 
+    } catch (error) {
+        console.error(
+            "Unable to load recent announcements:",
+            error
+        );
+
+        recentActivity.replaceChildren();
+
+        const errorMessage = document.createElement("p");
+
+        errorMessage.className = "empty-message";
+        errorMessage.textContent =
+            "Unable to load recent announcements.";
+
+        recentActivity.appendChild(errorMessage);
     }
-
-    catch(error){
-
-        console.error(error);
-
-        recentActivity.innerHTML=`
-
-            <div class="activity-item">
-
-                Unable to load activity.
-
-            </div>
-
-        `;
-
-    }
-
 }
+
+// ======================================
+// START DASHBOARD
+// ======================================
+
+initializeDashboard().catch(error => {
+    console.error(
+        "Dashboard initialization failed:",
+        error
+    );
+});

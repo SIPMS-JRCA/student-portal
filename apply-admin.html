@@ -1,163 +1,132 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Apply for Administrator | SIPMS</title>
+    <title>Request Administrator Access | SIPMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-    <link rel="stylesheet" href="css/style.css">
-
+    <link rel="stylesheet" href="css/apply-admin.css">
 </head>
 
 <body>
 
-<header class="topbar-v2">
+    <header class="application-header">
+        <div class="header-brand">
+            <img src="images/JRCA LOGO.jpg" alt="JRCA Logo">
 
-    <div class="topbar-left">
+            <div>
+                <strong>JESUS REIGNS CHRISTIAN ACADEMY</strong>
+                <span>Safety Information & Preparedness Management System</span>
+            </div>
+        </div>
+    </header>
 
-        <button id="menuBtn" class="icon-btn">
+    <main class="application-container">
+        <section class="application-card">
 
-            <i class="fa-solid fa-bars"></i>
+            <div class="application-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
 
-        </button>
-
-        <div class="brand">
-
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
-
-            <div class="brand-text">
-
-                <h2 class="desktop-title">
-
-                    JESUS REIGNS CHRISTIAN ACADEMY
-
-                </h2>
-
-                <h2 class="mobile-title">
-
-                    JRCA
-
-                </h2>
-
-                <span class="desktop-subtitle">
-
-                    Safety Information & Preparedness Management System
-
-                </span>
-
-                <span class="mobile-subtitle">
-
-                    SIPMS
-
-                </span>
-
+                <div>
+                    <span class="eyebrow">SIPMS ADMINISTRATION</span>
+                    <h1>Request Administrator Access</h1>
+                    <p>Submit your information for administrator access consideration.</p>
+                </div>
             </div>
 
-        </div>
+            <div class="application-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <p>
+                    Your request will be reviewed by an existing SIPMS administrator.
+                    Submitting this form does not automatically grant administrator access.
+                </p>
+            </div>
 
-    </div>
+            <div id="googleSignInSection">
+                <p>Please sign in with the Google account you want to use for administrator access.</p>
 
-    <div class="topbar-right">
+                <button type="button" id="googleSignInBtn" class="submit-btn">
+                    <i class="fa-brands fa-google"></i>
+                    Continue with Google
+                </button>
+            </div>
 
-        <button id="notificationBell" class="icon-btn">
+            <form id="applicationForm" style="display:none;">
 
-            <i class="fa-solid fa-bell"></i>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
 
-            <span id="notificationCount">0</span>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
 
-        </button>
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required>
+                    </div>
+                </div>
 
-        <button id="logoutBtn" class="icon-btn">
+                <div class="form-group">
+                    <label for="schoolEmail">Google Account Email</label>
 
-            <i class="fa-solid fa-right-from-bracket"></i>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-envelope"></i>
 
-        </button>
+                        <input
+                            type="email"
+                            id="schoolEmail"
+                            readonly
+                            required>
+                    </div>
+                </div>
 
-    </div>
+                <button type="submit" id="submitApplication" class="submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Submit Request
+                </button>
 
-</header>
+            </form>
 
-<div class="dashboard">
+            <div id="applicationStatus"
+                 class="application-status"
+                 style="display:none;"
+                 role="status"
+                 aria-live="polite">
+            </div>
 
-<div id="applicationStatus" class="card" style="display:none;">
-    Loading...
-</div>
+            <div class="application-footer">
+                <a href="admin-login.html">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Return to Administrator Login
+                </a>
 
-    <main class="content">
+                <p>
+                    Safety Information & Preparedness Management System
+                    <span>Jesus Reigns Christian Academy</span>
+                </p>
+            </div>
 
-        <div class="card">
-
-            <h2>
-
-                <i class="fa-solid fa-user-shield"></i>
-
-                Administrator Application
-
-            </h2>
-
-            <br>
-
-           <input
-                type="text"
-                id="fullName"
-                placeholder="Full Name"
-                readonly
-                required>
-
-            <br><br>
-
-            <input
-                type="email"
-                id="schoolEmail"
-                placeholder="Email Address"
-                readonly
-                required>
-
-            <br><br>
-
-            <select id="position">
-
-                <option>Teacher</option>
-                <option>Principal</option>
-                <option>Guidance Counselor</option>
-                <option>Safety Officer</option>
-                <option>School Staff</option>
-
-            </select>
-
-            <br><br>
-
-            <textarea
-                id="reason"
-                rows="6"
-                placeholder="Reason for requesting administrator access"
-                required></textarea>
-
-            <br><br>
-
-            <button id="submitApplication">
-
-                <i class="fa-solid fa-paper-plane"></i>
-
-                Submit Application
-
-            </button>
-
-        </div>
-
+        </section>
     </main>
 
-</div>
-
-<script type="module" src="js/pages/apply-admin.js"></script>
+    <script type="module" src="js/pages/apply-admin.js"></script>
 
 </body>
-
 </html>

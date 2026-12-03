@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SIPMS Dashboard</title>
+    <title>Administrator Applications | SIPMS</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/theme.css">
@@ -14,120 +14,94 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
 
 <body>
 
-<header class="topbar-v2">
+    <header class="topbar-v2">
 
-    <div class="topbar-left">
+        <div class="topbar-left">
 
-        <button id="menuBtn" class="icon-btn">
+            <button id="menuBtn" class="icon-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
-            <i class="fa-solid fa-bars"></i>
+            <div class="brand">
 
-        </button>
+                <img src="images/JRCA LOGO.jpg"
+                     class="brand-logo"
+                     alt="JRCA Logo">
 
-        <div class="brand">
+                <div class="brand-text">
 
-            <img src="images/JRCA LOGO.jpg" class="brand-logo">
+                    <h2 class="desktop-title">
+                        JESUS REIGNS CHRISTIAN ACADEMY
+                    </h2>
 
-            <div class="brand-text">
+                    <h2 class="mobile-title">JRCA</h2>
 
-                <h2 class="desktop-title">
+                    <span class="desktop-subtitle">
+                        Safety Information & Preparedness Management System
+                    </span>
 
-                    JESUS REIGNS CHRISTIAN ACADEMY
+                    <span class="mobile-subtitle">SIPMS</span>
 
-                </h2>
-
-                <h2 class="mobile-title">
-
-                    JRCA
-
-                </h2>
-
-                <span class="desktop-subtitle">
-
-                    Safety Information & Preparedness Management System
-
-                </span>
-
-                <span class="mobile-subtitle">
-
-                    SIPMS
-
-                </span>
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+        <div class="topbar-right">
 
-    <div class="topbar-right">
+            <button id="notificationBell" class="icon-btn">
+                <i class="fa-solid fa-bell"></i>
+                <span id="notificationCount">0</span>
+            </button>
 
-        <button id="notificationBell" class="icon-btn">
-
-            <i class="fa-solid fa-bell"></i>
-
-            <span id="notificationCount">0</span>
-
-        </button>
-
-        <button id="logoutBtn" class="icon-btn">
-
-            <i class="fa-solid fa-right-from-bracket"></i>
-
-        </button>
-
-    </div>
-
-</header>
-
-<div class="dashboard">
-
-    <aside class="sidebar"></aside>
-
-    <main class="content">
-
-        <div class="card">
-
-            <h2>
-
-                <i class="fa-solid fa-user-shield"></i>
-
-                Pending Administrator Applications
-
-            </h2>
-
-            <br>
-
-            <div id="applicationsContainer">
-
-                Loading applications...
-                
-            </div>
+            <button id="logoutBtn" class="icon-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
 
         </div>
 
-    </main>
+    </header>
 
-</div>
+    <div class="dashboard">
 
-<script type="module" src="js/pages/admin-applications.js"></script>
+        <aside class="sidebar"></aside>
 
-<script type="module">
-    import { loadAdminSidebar }
-    from "./js/components/adminSidebar.js";
+        <main class="content">
 
-    loadAdminSidebar("applications");
-</script>
+            <div class="card">
 
-<script type="module" src="js/pages/admin-applications.js"></script>
+                <h2>
+                    <i class="fa-solid fa-user-shield"></i>
+                    Pending Administrator Applications
+                </h2>
 
-<script type="module" src="js/components/notifications.js"></script>
+                <br>
+
+                <div id="applicationsContainer">
+                    Loading applications...
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/pages/admin-applications.js"></script>
+
+    <script type="module">
+        import { loadAdminSidebar }
+            from "./js/components/adminSidebar.js";
+
+        loadAdminSidebar("applications");
+    </script>
+
+    <script type="module" src="js/components/notifications.js"></script>
 
 </body>
-
 </html>

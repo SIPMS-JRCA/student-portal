@@ -75,7 +75,7 @@ onAuthStateChanged(auth, async(user)=>{
 
     if(!user){
 
-        location.href="login.html";
+        location.href="admin-login.html";
 
         return;
 

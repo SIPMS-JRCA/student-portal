@@ -1006,3 +1006,22 @@ button:focus-visible {
         padding: 17px;
     }
 }
+
+/* ADMINISTRATOR ACCESS LINK */
+
+.admin-access-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.admin-access-link:hover {
+    color: #2563eb;
+}

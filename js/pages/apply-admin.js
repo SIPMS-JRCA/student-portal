@@ -1,146 +1,160 @@
+
 import { auth, db } from "../firebase.js";
 
 import {
+    GoogleAuthProvider,
+    signInWithPopup,
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
 
 import {
-    doc,
-    getDoc,
-    setDoc,
+    collection,
+    addDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
 
-const submitBtn = document.getElementById("submitApplication");
+const applicationForm =
+    document.getElementById("applicationForm");
 
-const fullName = document.getElementById("fullName");
-const schoolEmail = document.getElementById("schoolEmail");
-const position = document.getElementById("position");
-const reason = document.getElementById("reason");
+const fullName =
+    document.getElementById("fullName");
+
+const schoolEmail =
+    document.getElementById("schoolEmail");
+
+const submitBtn =
+    document.getElementById("submitApplication");
 
 const applicationStatus =
     document.getElementById("applicationStatus");
 
+const googleSignInSection =
+    document.getElementById("googleSignInSection");
+
+const googleSignInBtn =
+    document.getElementById("googleSignInBtn");
+
+const provider = new GoogleAuthProvider();
+
 let currentUser = null;
 
-fullName.readOnly = true;
-schoolEmail.readOnly = true;
+function showStatus(message, type) {
+    applicationStatus.style.display = "block";
+    applicationStatus.textContent = message;
 
-onAuthStateChanged(auth, async (user) => {
-    if (!user) {
-        window.location.href = "login.html";
-        return;
-    }
+    applicationStatus.style.background =
+        type === "success" ? "#dcfce7" : "#fee2e2";
 
+    applicationStatus.style.color =
+        type === "success" ? "#166534" : "#991b1b";
+}
+
+function isGoogleUser(user) {
+    return user?.providerData.some(
+        (item) => item.providerId === "google.com"
+    );
+}
+
+onAuthStateChanged(auth, (user) => {
     currentUser = user;
 
-    const isGoogleUser = user.providerData.some(
-        provider => provider.providerId === "google.com"
-    );
+    if (
+        user &&
+        user.emailVerified &&
+        user.email &&
+        isGoogleUser(user)
+    ) {
+        schoolEmail.value = user.email.toLowerCase();
 
-    if (!isGoogleUser || !user.emailVerified) {
-        alert("Please sign in using a verified Google account.");
-        window.location.href = "login.html";
-        return;
-    }
-
-    fullName.value = user.displayName || "";
-    schoolEmail.value = user.email || "";
-
-    try {
-        const adminSnap = await getDoc(
-            doc(db, "adminAllowlist", user.uid)
-        );
-
-        if (adminSnap.exists()) {
-            window.location.href = "admin-dashboard.html";
-            return;
-        }
-
-        const applicationRef = doc(
-            db, "adminApplications", user.uid
-        );
-
-        const applicationSnap = await getDoc(applicationRef);
-
-        if (applicationSnap.exists()) {
-            const application = applicationSnap.data();
-
-            applicationStatus.style.display = "block";
-            applicationStatus.textContent =
-                `Your administrator application status: ${application.status}`;
-
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Application Already Submitted";
-        }
-
-    } catch (error) {
-        console.error("Application status check failed:", error);
-        alert("Unable to check your application status.");
+        googleSignInSection.style.display = "none";
+        applicationForm.style.display = "block";
+    } else {
+        googleSignInSection.style.display = "block";
+        applicationForm.style.display = "none";
     }
 });
 
-submitBtn.addEventListener("click", async () => {
-    if (!currentUser) {
-        alert("Please sign in first.");
+googleSignInBtn.addEventListener("click", async () => {
+    googleSignInBtn.disabled = true;
+    googleSignInBtn.textContent = "Signing in...";
+
+    try {
+        await signInWithPopup(auth, provider);
+    } catch (error) {
+        console.error("Google sign-in error:", error);
+
+        showStatus(
+            error.message || "Unable to sign in with Google.",
+            "error"
+        );
+    }
+
+    googleSignInBtn.disabled = false;
+    googleSignInBtn.innerHTML =
+        '<i class="fa-brands fa-google"></i> Continue with Google';
+});
+
+applicationForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (
+        !currentUser ||
+        !currentUser.emailVerified ||
+        !currentUser.email ||
+        !isGoogleUser(currentUser)
+    ) {
+        showStatus(
+            "Please sign in with a verified Google account first.",
+            "error"
+        );
         return;
     }
 
-    if (
-        !fullName.value.trim() ||
-        !schoolEmail.value.trim() ||
-        !position.value ||
-        !reason.value.trim()
-    ) {
-        alert("Please complete all required fields.");
+    const applicantName = fullName.value.trim();
+    const applicantEmail = currentUser.email.toLowerCase();
+
+    if (applicantName.length < 2) {
+        showStatus("Please enter your full name.", "error");
+        return;
+    }
+
+    if (applicantName.length > 100) {
+        showStatus("Your name is too long.", "error");
         return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting...";
+    submitBtn.textContent = "Submitting Request...";
 
     try {
-        const applicationRef = doc(
-            db, "adminApplications", currentUser.uid
-        );
-
-        const existing = await getDoc(applicationRef);
-
-        if (existing.exists()) {
-            applicationStatus.style.display = "block";
-            applicationStatus.textContent =
-                `Your administrator application status: ${existing.data().status}`;
-
-            submitBtn.textContent = "Application Already Submitted";
-            return;
-        }
-
-        await setDoc(applicationRef, {
-            userId: currentUser.uid,
-            fullName: currentUser.displayName || fullName.value.trim(),
-            schoolEmail: currentUser.email.toLowerCase(),
-            position: position.value,
-            reason: reason.value.trim(),
+        await addDoc(collection(db, "adminApplications"), {
+            uid: currentUser.uid,
+            fullName: applicantName,
+            schoolEmail: applicantEmail,
             status: "pending",
             submittedAt: serverTimestamp()
         });
 
-        applicationStatus.style.display = "block";
-        applicationStatus.textContent =
-            "Your administrator application has been submitted and is awaiting review.";
+        showStatus(
+            "Your request has been submitted successfully. " +
+            "Please wait for an administrator to review it.",
+            "success"
+        );
 
-        submitBtn.textContent = "Application Submitted";
+        applicationForm.reset();
+        schoolEmail.value = applicantEmail;
 
-        alert("Your application has been submitted successfully.");
-
+        submitBtn.textContent = "Request Submitted";
     } catch (error) {
         console.error("Application submission error:", error);
 
-        alert(
-            "Unable to submit your application: " + error.message
+        showStatus(
+            "Unable to submit your request. Please try again later.",
+            "error"
         );
 
         submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Application";
+        submitBtn.innerHTML =
+            '<i class="fa-solid fa-paper-plane"></i> Submit Request';
     }
 });

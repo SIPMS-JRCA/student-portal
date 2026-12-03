@@ -33,7 +33,7 @@ function signUp() {
 
     alert("Account created successfully!");
 
-    window.location.href = "login.html";
+    window.location.href = "admin-login.html";
 }
 
 // ===============================

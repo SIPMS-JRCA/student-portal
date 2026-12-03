@@ -1,178 +1,290 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-body{
+/* =====================================
+   SIPMS AUTHENTICATION
+   LOGIN PAGE DESIGN
+===================================== */
 
-    font-family:'Poppins',sans-serif;
-
-    background:linear-gradient(135deg,#1E3A5F,#2563EB);
-
-    min-height:100vh;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Center Login */
-
-.auth-container{
-
-    width:100%;
-
-    min-height:100vh;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    padding:20px;
-
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    min-height: 100vh;
 }
 
-/* Login Card */
+/* MAIN CONTAINER */
 
-.auth-card{
-
-    background:white;
-
-    width:420px;
-
-    max-width:100%;
-
-    padding:40px;
-
-    border-radius:20px;
-
-    box-shadow:0 15px 35px rgba(0,0,0,.18);
-
+.auth-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
 }
 
-/* Logo */
+/* LOGIN CARD */
 
-.logo{
-
-    text-align:center;
-
-    margin-bottom:25px;
-
+.auth-card {
+    background: #ffffff;
+    width: 440px;
+    max-width: 100%;
+    padding: 38px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
 }
 
-.logo img{
+/* LOGO AND SCHOOL NAME */
 
-    width:90px;
-
+.logo {
+    text-align: center;
+    margin-bottom: 28px;
 }
 
-.logo h1{
-
-    color:#1E3A5F;
-
-    margin-top:15px;
-
-    font-size:32px;
-
+.logo img {
+    width: 85px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 14px;
 }
 
-.logo p{
-
-    color:#6B7280;
-
+.logo h3 {
+    color: #1e3a5f;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.5;
 }
 
-/* Form */
-
-.form-group{
-
-    margin-top:20px;
-
+.logo p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 7px;
 }
 
-.form-group label{
+/* AUTH HEADING */
 
-    display:block;
-
-    margin-bottom:8px;
-
-    color:#1E3A5F;
-
-    font-weight:600;
-
+.auth-heading {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.form-group input{
-
-    width:100%;
-
-    padding:14px;
-
-    border-radius:12px;
-
-    border:1px solid #D6E4F0;
-
-    font-size:16px;
-
-    outline:none;
-
-    transition:.3s;
-
+.auth-heading h2 {
+    color: #172554;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 7px;
 }
 
-.form-group input:focus{
-
-    border-color:#2563EB;
-
+.auth-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-/* Button */
+/* FORM */
 
-.primary-btn{
-
-    width:100%;
-
-    margin-top:30px;
-
-    padding:15px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#2563EB;
-
-    color:white;
-
-    font-size:17px;
-
-    font-weight:600;
-
-    cursor:pointer;
-
-    transition:.3s;
-
+.form-group {
+    margin-bottom: 19px;
 }
 
-.primary-btn:hover{
-
-    background:#1E40AF;
-
-    transform:translateY(-2px);
-
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-/* Bottom Link */
-
-.auth-footer{
-
-    margin-top:25px;
-
-    text-align:center;
-
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
 }
 
-.auth-footer a{
+.form-group input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
 
-    color:#2563EB;
+/* PRIMARY BUTTON */
 
-    font-weight:600;
+.primary-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
 
+.primary-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* DIVIDER */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 23px 0;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+/* GOOGLE BUTTON */
+
+.google-btn {
+    width: 100%;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.google-btn i {
+    color: #4285f4;
+    font-size: 17px;
+}
+
+.google-btn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.auth-footer p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.auth-footer a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ADMIN REQUEST LINK */
+
+.admin-request {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.admin-request p {
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.admin-request a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 27px 22px;
+        border-radius: 16px;
+    }
+
+    .logo img {
+        width: 75px;
+    }
+
+    .auth-heading h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* ADMIN APPLICATION LINK */
+
+.admin-application-link {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.admin-application-link p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.admin-application-link a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-application-link a:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
 }
