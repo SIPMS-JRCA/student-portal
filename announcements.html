@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <meta name="theme-color" content="#1e3a5f">
 
-    <title>Announcements | SIPMS</title>
+    <title>School Updates | SIPMS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +24,6 @@
 <body>
 
 <div class="app-layout">
-
-    <!-- SIDEBAR -->
 
     <aside class="sidebar" id="sidebar">
 
@@ -52,11 +52,7 @@
             </a>
 
             <a href="announcements.html" class="nav-link active">
-                <span>▣</span> Announcements & Alerts
-            </a>
-
-            <a href="drills.html" class="nav-link">
-                <span>◷</span> Drill Schedules
+                <span>▣</span> School Updates
             </a>
 
             <a href="contacts.html" class="nav-link">
@@ -73,8 +69,6 @@
 
     </aside>
 
-    <!-- MAIN CONTENT -->
-
     <main class="main-content">
 
         <header class="topbar">
@@ -83,7 +77,8 @@
                 class="menu-toggle"
                 id="menuToggle"
                 aria-label="Toggle navigation"
-                aria-expanded="false">
+                aria-expanded="false"
+            >
                 ☰
             </button>
 
@@ -92,19 +87,18 @@
                     SAFETY INFORMATION & PREPAREDNESS
                 </span>
 
-                <h1>Announcements & Alerts</h1>
+                <h1>School Updates</h1>
             </div>
 
             <a
                 href="announcements.html"
                 class="notification-link"
-                aria-label="View announcements">
+                aria-label="View school updates"
+            >
                 ♢
             </a>
 
         </header>
-
-        <!-- INTRODUCTION -->
 
         <section class="guides-welcome">
 
@@ -114,8 +108,8 @@
                 <h2>Stay informed. Stay alert. Stay safe.</h2>
 
                 <p>
-                    View the latest school announcements, emergency
-                    alerts, and important campus safety updates
+                    View school announcements, emergency alerts,
+                    weather advisories, and upcoming drill schedules
                     published by the administration.
                 </p>
             </div>
@@ -126,21 +120,17 @@
 
         </section>
 
-        <!-- ANNOUNCEMENTS -->
-
         <section class="guides-section">
 
             <div class="section-heading">
                 <div>
-                    <h2>Latest Announcements</h2>
+                    <h2>Latest School Updates</h2>
                     <p>
-                        Browse the latest updates and search for
-                        specific announcements.
+                        Browse the latest school information or
+                        filter updates by category.
                     </p>
                 </div>
             </div>
-
-            <!-- SEARCH -->
 
             <div class="announcement-search">
 
@@ -149,28 +139,26 @@
                 <input
                     type="text"
                     id="searchAnnouncement"
-                    placeholder="Search announcements..."
-                    aria-label="Search announcements">
+                    placeholder="Search school updates..."
+                    aria-label="Search school updates"
+                >
 
             </div>
-
-            <!-- ANNOUNCEMENT LIST -->
 
             <div
                 id="announcementList"
                 class="announcement-grid"
-                aria-live="polite">
+                aria-live="polite"
+            >
 
                 <div class="announcement-loading">
                     <i class="fa-solid fa-spinner fa-spin"></i>
-                    <p>Loading announcements...</p>
+                    <p>Loading school updates...</p>
                 </div>
 
             </div>
 
         </section>
-
-        <!-- FOOTER -->
 
         <footer>
             <p>
@@ -184,8 +172,6 @@
 
 </div>
 
-<!-- MOBILE SIDEBAR -->
-
 <script>
     const sidebar = document.getElementById("sidebar");
     const menuToggle = document.getElementById("menuToggle");
@@ -195,11 +181,11 @@
 
         menuToggle.setAttribute(
             "aria-expanded",
-            sidebar.classList.contains("active")
+            String(sidebar.classList.contains("active"))
         );
     });
 
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", event => {
         if (
             window.innerWidth <= 900 &&
             sidebar.classList.contains("active") &&
@@ -207,14 +193,14 @@
             !menuToggle.contains(event.target)
         ) {
             sidebar.classList.remove("active");
+
             menuToggle.setAttribute("aria-expanded", "false");
         }
     });
 </script>
 
-<!-- FIREBASE ANNOUNCEMENTS -->
-
 <script type="module" src="js/pages/announcements.js"></script>
 
+    <script src="./js/offline-status.js"></script>
 </body>
 </html>
